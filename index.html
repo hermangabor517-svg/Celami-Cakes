@@ -333,20 +333,24 @@
         }
 
         .categori {
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
+            display: flex;
+            flex-direction: column;
             gap: 22px;
-            text-align: left;
+            align-items: center;
+            text-align: center;
+
         }
 
         /* Aplicat direct pe structura ta */
         .boxuri {
             display: flex;
-            flex-direction: column;
+            flex-direction: row;
+            gap: 14px;
+            padding: 12px;
             align-items: center;
             /* Aliniază imaginea și textul perfect pe centrul boxului */
-            border: solid 1px #49271f;
-            border-radius: 20% 40px;
+            border: solid 1px #49271f2a;
+            border-radius: 30px;
         }
 
         .boxuri img {
@@ -405,6 +409,8 @@
             display: inline-block;
             margin-top: 16px;
             color: #502525;
+            align-items: center;
+            text-align: center;
             padding: 4px 15px;
             border-radius: 10px;
             background-color: #f9918476;
@@ -455,25 +461,55 @@
             max-width: 600px;
         }
 
+        /* Sub 780px (mobil) */
         footer {
             background: #49271f;
             color: #f9eae4;
             display: flex;
             flex-direction: column;
-            gap: 15px;
+            gap: 20px;
             padding: 25px 15px;
             font-size: 13px;
+        }
 
+        .contact-box {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            /* spațiu curat între rândurile de contact */
         }
 
         .dt-operator {
             background-color: #8f8f8f5f;
-            padding: 10px;
+            padding: 12px;
             border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
         }
-        .t-operator h2{
-            padding: 10px;
+
+        .t-operator h2 {
+            padding-bottom: 10px;
         }
+
+        /* De la 780px în sus (desktop) - doar cele 2 coloane stau una lângă alta */
+        @media (min-width: 780px) {
+            footer {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: flex-start;
+                padding: 35px 90px 35px 40px;
+                /* 90px în dreapta ca să nu acopere butonul WhatsApp caseta */
+                gap: 40px;
+            }
+
+            .t-operator {
+                min-width: 250px;
+                /* ca să nu se mai înghesuie caseta așa tare ca în poză */
+            }
+        }
+
+
 
 
 
@@ -663,6 +699,21 @@
             transform: scale(1.15);
             box-shadow: 2px 5px 15px rgba(0, 0, 0, 0.3);
         }
+
+        .bprog {
+
+            background-color: #00000085;
+            margin-top: 10px;
+            padding: 12px;
+            border-radius: 10px;
+            display: flex;
+            border:solid 1px #f0dfda;
+            flex-direction: column;
+            text-align: center;
+            white-space: nowrap;
+            font-size: 14px;
+            gap: 6px;
+        }
     </style>
 </head>
 
@@ -773,20 +824,32 @@
     </section>
 
     <footer>
-        <h2>Contact</h2>
-        <p>📞 TELEFON: (+40)1234123321</p>
-        <p>📍 LOCATIE 1: Strada Mihai Eminescu, nr.14, Medias(sub cupola,langa pia
-        <p>📧 ADRESA EMAIL:12234@gmail,com</p>
-        <p1>© 2026 Celami Cakes. Toate drepturile rezervate.</p1>
+        <div class="prog">
+            <h2>PROGRAM</h2>
+            <div class="bprog">
+                <p>Luni-Vineri:  <i>08:00-18:00</i></p>
+                <p>Sâmbătă-Duminică: <i> închis </i></p>
+            </div>
+        </div>
+        <div class="contact-box">
+            <h2>CONTACT</h2>
+            <p>📞 TELEFON: (+40)1234123321</p>
+            <p>📍 LOCATIE 1: Strada Mihai Eminescu, nr.14, Medias (sub cupola, langa piață)</p>
+            <p>📧 ADRESA EMAIL: 12234@gmail.com</p>
+
+        </div>
+
         <div class="t-operator">
-            <h2>Date Operator</h2>
+            <h2>DATE OPERATOR</h2>
             <div class="dt-operator">
-                <p>Denumire firmă:ce</p>
+                <p>Denumire firmă: ce</p>
                 <p>CUI:</p>
                 <p>Nr. Reg. Com.:</p>
             </div>
         </div>
-
+        <div class="linkuri">
+            <a href="https://www.facebook.com/p/Celami-Cakes-100070693806057/">Vizitează site-ul</a>
+        </div>
     </footer>
 
     <script>
