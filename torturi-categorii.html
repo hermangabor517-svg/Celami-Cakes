@@ -126,7 +126,7 @@
 
 
 
-        @media (max-width: 768px) {
+        @media (max-width: 968px) {
             .hamburger {
                 display: flex;
             }
@@ -265,11 +265,53 @@
                 padding: 30px 20px;
             }
         }
+        @media(min-width:968px){
+            .back-button{
+                display: none;
+            }
+        }
+
+
+        /* Telefon */
+        @media (max-width: 968px) {
+            
+
+            .back-button {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                padding: 10px 10px;
+                background: #000000;
+                color: #ffffff;
+                border: 1px solid #e5e5e5;
+                border-radius: 50px;
+                font-size: 12px;
+                font-family: cursive;
+                font-weight: 600;
+                cursor: pointer;
+                transition: all 0.3s ease;
+            }
+
+
+            .back-button:hover {
+                background: #ffffff;
+                color: #000000;
+                transform: translateX(-4px);
+            }
+
+            .back-button:active {
+                transform: scale(0.95);
+            }
+
+        }
     </style>
 </head>
 
 <body>
     <header>
+        <button class="back-button" onclick="goBack()">
+            ← Înapoi
+        </button>
         <div class="logo">Celami Cakes</div>
 
         <nav id="menu" aria-label="Meniu principal">

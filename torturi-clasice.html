@@ -408,20 +408,21 @@
 
         .anunt h2 {
             color: #ffffff;
-           
+
         }
-        .bordura{
+
+        .bordura {
             background-color: #324d7e;
             padding: 15px 15px;
             border-top-left-radius: 10px;
             border-top-right-radius: 10px;
 
-            
+
         }
 
         .anunt {
             position: fixed;
-            top: 78%;
+            top: 81%;
             left: 50%;
             transform: translate(-50%, -50%);
             width: 90%;
@@ -431,7 +432,8 @@
             max-width: 650px;
             height: 39%;
             border: none;
-            border-radius: 10px;
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
             background: #c7c7c7;
         }
 
@@ -482,15 +484,102 @@
         .anunt {
             animation: slideInLeft2 1.5s;
         }
-        .anunt p{
+
+        .anunt p {
             margin-top: 20px;
         }
 
+        /* Aplică animația pe butonul tău (poți păstra stilurile vechi și doar să adaugi linia cu animation) */
+        .whatsapp-button {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 58px;
+            height: 58px;
+            background: #25D366;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            z-index: 999;
+            transition: transform 0.25s ease;
+            animation: pulse-zoom 1.5s infinite ease-in-out;
+        }
+
+        .whatsapp-button:hover {
+            transform: scale(1.1);
+        }
+
+        .whatsapp-icon {
+            width: 44px;
+            height: 44px;
+        }
+
+        @keyframes pulse-zoom {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.12);
+                /* Cât de mult se mărește */
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @media(min-width:968px) {
+            .back-button {
+                display: none;
+            }
+        }
+
+
+        /* Telefon */
+        @media (max-width: 968px) {
+
+
+            .back-button {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                padding: 10px 10px;
+                background: #000000;
+                color: #ffffff;
+                border: 1px solid #e5e5e5;
+                border-radius: 50px;
+                font-size: 12px;
+                font-family: cursive;
+                font-weight: 600;
+                cursor: pointer;
+                transition: all 0.3s ease;
+            }
+
+
+            .back-button:hover {
+                background: #ffffff;
+                color: #000000;
+                transform: translateX(-4px);
+            }
+
+            .back-button:active {
+                transform: scale(0.95);
+            }
+
+        }
     </style>
 </head>
 
 <body>
     <header>
+        <button class="back-button" onclick="goBack()">
+            ← Înapoi
+        </button>
         <div class="logo">Celami Cakes</div>
 
         <nav id="menu" aria-label="Meniu principal">
@@ -508,7 +597,7 @@
     <div class="overly" id="anunt">
         <div class="anunt">
             <div class="bordura">
-                <h2>Acest pentru livrari</h2>
+                <h2>Anunț pentru livrari</h2>
             </div>
             <p>Livrările se fac doar pentru evenimente (nunți, botezuri, zile de naștere și petreceri). Pentru comenzi
                 obișnuite, ridicarea se face din locație.
@@ -522,19 +611,18 @@
         <h2 class="titlu">TORTURI</h2>
 
         <div class="tn">
-            <h2>Torturi de nuntă</h2>
+            <h2>Torturi Clasice</h2>
         </div>
 
         <section class="carusel">
             <button class="carusel-btn prev-btn" id="prevBtn" aria-label="Anterior">&lt;</button>
             <div class="categori" id="carouselTrack">
-                <article class="boxuri">
+                <article class="boxuri" onclick="document.getElementById('fereastaPopup1').showModal()">
                     <img src="img1.jpeg" alt="Torturi festive">
                     <div class="box-text">
                         <h3>Torturi</h3>
                         <p>Torturi speciale pentru aniversări și momente importante.</p>
-                        <button class="buton" onclick="document.getElementById('fereastaPopup1').showModal()"
-                            type="button">Vezi detali</button>
+
                     </div>
                 </article>
                 <dialog id="fereastaPopup1" class="ferPopup">
@@ -574,7 +662,7 @@
             <button class="carusel-btn next-btn" id="nextBtn" aria-label="Următor">&gt;</button>
         </section>
     </main>
-   
+
 
     <script>
         // MENIU HAMBURGER
@@ -637,6 +725,16 @@
             });
         }
     </script>
+    <!-- Buton Plutitor WhatsApp -->
+    <a href="https://wa.me/40774527728?text=Buna%20ziua!%20Doresc%20sa%20plasez%20o%20comanda." class="whatsapp-float"
+        target="_blank" rel="noopener noreferrer" aria-label="Contactează-ne pe WhatsApp">
+        <a href="https://wa.me/40774527728" class="whatsapp-button" target="_blank">
+            <svg viewBox="0 0 32 32" class="whatsapp-icon">
+                <path fill="currentColor"
+                    d="M16 3C8.82 3 3 8.82 3 16c0 2.3.61 4.55 1.77 6.53L3 29l6.65-1.74A12.95 12.95 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm0 23.8c-2.02 0-4-.54-5.73-1.56l-.41-.24-3.95 1.04 1.05-3.85-.27-.42A10.7 10.7 0 1 1 16 26.8zm5.87-8.02c-.32-.16-1.9-.94-2.2-1.05-.3-.11-.52-.16-.74.16-.22.33-.84 1.05-1.03 1.27-.19.22-.38.24-.7.08-.33-.16-1.39-.51-2.64-1.62-.98-.87-1.64-1.94-1.83-2.27-.19-.32-.02-.5.14-.66.15-.14.33-.38.49-.57.16-.19.22-.33.33-.55.11-.22.05-.41-.03-.57-.08-.16-.74-1.78-1.02-2.44-.27-.65-.54-.56-.74-.57h-.63c-.22 0-.57.08-.87.41-.3.32-1.14 1.11-1.14 2.71s1.17 3.14 1.33 3.36c.16.22 2.3 3.51 5.57 4.92.78.34 1.39.54 1.86.69.78.25 1.49.22 2.05.13.63-.1 1.9-.78 2.17-1.54.27-.76.27-1.41.19-1.54-.08-.14-.3-.22-.63-.38z" />
+            </svg>
+        </a>
+    </a>
 </body>
 
 </html>
