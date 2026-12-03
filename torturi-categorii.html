@@ -265,8 +265,9 @@
                 padding: 30px 20px;
             }
         }
-        @media(min-width:968px){
-            .back-button{
+
+        @media(min-width:968px) {
+            .back-button {
                 display: none;
             }
         }
@@ -274,7 +275,7 @@
 
         /* Telefon */
         @media (max-width: 968px) {
-            
+
 
             .back-button {
                 display: inline-flex;
@@ -345,6 +346,13 @@
         </div>
     </section>
     <script>
+        function goBack() {
+            if (history.length > 1) {
+                history.back();
+            } else {
+                window.location.href = "index.html";
+            }
+        }
         // MENIU HAMBURGER
         const butonHamburger = document.querySelector(".hamburger");
         const meniu = document.querySelector("#menu");

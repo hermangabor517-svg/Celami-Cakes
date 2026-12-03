@@ -665,6 +665,13 @@
 
 
     <script>
+        function goBack() {
+            if (history.length > 1) {
+                history.back();
+            } else {
+                window.location.href = "torturi-categorii.html";
+            }
+        }
         // MENIU HAMBURGER
         const butonHamburger = document.querySelector(".hamburger");
         const meniu = document.querySelector("#menu");
