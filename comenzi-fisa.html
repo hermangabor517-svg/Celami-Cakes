@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f9f3f0">
+    <title>Comandă | Celami Cakes</title>
+    <style>
+        :root {
+            --bg: #f9f3f0;
+            --card: #fff;
+            --ink: #49271f;
+            --muted: #80665e;
+            --accent: #a96568;
+            --accent-dark: #81484b;
+            --line: #eadbd5;
+            --soft: #fff7f3;
+            --error: #b42318;
+            --radius: 18px;
+            --shadow: 0 12px 35px rgba(73, 39, 31, .08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--ink);
+            font-family: Georgia, serif;
+            line-height: 1.55;
+            overflow-x: hidden
+        }
+
+        body.menu-open {
+            overflow: hidden
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font: inherit
+        }
+
+        a {
+            color: var(--accent-dark)
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1002;
+            background: #fff;
+            min-height: 76px;
+            padding: 12px clamp(18px, 5vw, 76px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            box-shadow: 0 2px 14px rgba(73, 39, 31, .07)
+        }
+
+        .logo {
+            font-family: "Brush Script MT", cursive, Georgia, serif;
+            font-size: 36px;
+            color: #49271f;
+            white-space: nowrap;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: clamp(16px, 2.5vw, 34px)
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--ink);
+            font: 600 14px Arial, sans-serif;
+            transition: color .2s
+        }
+
+        nav a:hover {
+            color: var(--accent)
+        }
+
+        .hamburger {
+            display: none;
+            width: 44px;
+            height: 44px;
+            border: 1px solid var(--ink);
+            border-radius: 10px;
+            background: #fff;
+            cursor: pointer;
+            position: relative;
+            z-index: 1004
+        }
+
+        .hamburger span,
+        .hamburger span:before,
+        .hamburger span:after {
+            position: absolute;
+            display: block;
+            width: 21px;
+            height: 2px;
+            background: var(--ink);
+            left: 11px;
+            transition: .25s
+        }
+
+        .hamburger span:before,
+        .hamburger span:after {
+            content: "";
+            left: 0
+        }
+
+        .hamburger span:before {
+            top: -7px
+        }
+
+        .hamburger span:after {
+            top: 7px
+        }
+
+        .hamburger.active span {
+            background: transparent
+        }
+
+        .hamburger.active span:before {
+            top: 0;
+            transform: rotate(45deg)
+        }
+
+        .hamburger.active span:after {
+            top: 0;
+            transform: rotate(-45deg)
+        }
+
+        .menu-overlay {
+            display: none
+        }
+
+        .hero {
+            text-align: center;
+            padding: 58px 20px 34px
+        }
+
+        .eyebrow {
+            font: 700 11px Arial, sans-serif;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 10px
+        }
+
+        h1 {
+            font-size: clamp(32px, 5vw, 48px);
+            line-height: 1.12;
+            font-weight: 500;
+            margin-bottom: 12px
+        }
+
+        .hero p {
+            max-width: 650px;
+            margin: auto;
+            color: var(--muted);
+            font-size: 16px
+        }
+
+        main {
+            width: min(100% - 32px, 900px);
+            margin: 0 auto 70px
+        }
+
+        .form-card {
+            background: var(--card);
+            border: 1px solid rgba(234, 219, 213, .8);
+            border-radius: 24px;
+            padding: clamp(20px, 4vw, 42px);
+            box-shadow: var(--shadow)
+        }
+
+        .form-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            padding-bottom: 18px;
+            margin-bottom: 26px;
+            border-bottom: 1px solid var(--line);
+            font: 700 12px Arial, sans-serif;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--muted)
+        }
+
+        .form-head strong {
+            color: var(--ink)
+        }
+
+        .step {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 28px 0 18px
+        }
+
+        .step:first-of-type {
+            margin-top: 0
+        }
+
+        .step-number {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: var(--ink);
+            color: #fff;
+            font-weight: bold;
+            flex: none
+        }
+
+        .step h2 {
+            font-size: 21px;
+            font-weight: 500
+        }
+
+        .field {
+            margin-bottom: 19px;
+            min-width: 0
+        }
+
+        label,
+        .field legend {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 7px;
+            font-size: 15px
+        }
+
+        .optional {
+            font-weight: 400;
+            color: var(--muted);
+            font-size: 13px
+        }
+
+        input:not([type=radio]),
+        select,
+        textarea {
+            display: block;
+            width: 100%;
+            min-height: 49px;
+            padding: 12px 14px;
+            border: 1.5px solid #dfcbc3;
+            border-radius: 11px;
+            background: #fff;
+            color: var(--ink);
+            outline: none;
+            transition: border-color .2s, box-shadow .2s
+        }
+
+        textarea {
+            min-height: 105px;
+            resize: vertical
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(169, 101, 104, .13)
+        }
+
+        fieldset {
+            border: 0;
+            min-width: 0
+        }
+
+        .choices {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px
+        }
+
+        .choice {
+            position: relative;
+            display: inline-flex
+        }
+
+        .choice input {
+            position: absolute;
+            opacity: 0;
+            inset: 0;
+            cursor: pointer
+        }
+
+        .choice span {
+            min-height: 43px;
+            padding: 9px 15px;
+            display: flex;
+            align-items: center;
+            border: 0.8px solid #dfcbc3;
+            border-radius: 99px;
+            background: #fff;
+            cursor: pointer;
+            font: 700 14px Arial, sans-serif;
+            transition: .2s
+        }
+
+        .choice input:checked+span {
+            background: var(--ink);
+            border-color: var(--ink);
+            color: #fff
+        }
+
+        .choice input:focus-visible+span {
+            outline: 3px solid rgba(169, 101, 104, .35);
+            outline-offset: 2px
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0 18px
+        }
+
+        .hint {
+            display: block;
+            margin-top: 6px;
+            color: #49271f;
+            font-size: 13px
+        }
+
+        .category-panel {
+            padding: 20px;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            background: var(--soft);
+            margin: 12px 0 22px
+        }
+
+        .category-panel[hidden] {
+            display: none
+        }
+
+        .category-panel h3 {
+            font-size: 18px;
+            font-weight: 500;
+            margin-bottom: 15px
+        }
+
+        .notice {
+            background: #f8e8ed;
+            padding: 13px 15px;
+            border-radius: 12px;
+            margin: 12px 0 18px;
+            font-size: 14px;
+            color: #653d48
+        }
+
+        .error {
+            display: none;
+            color: var(--error);
+            font-size: 13px;
+            margin-top: 6px
+        }
+
+        .invalid input,
+        .invalid select,
+        .invalid textarea {
+            border-color: var(--error)
+        }
+
+        .actions {
+            margin-top: 28px
+        }
+
+        .submit {
+            width: 100%;
+            min-height: 56px;
+            border: 0;
+            border-radius: 999px;
+            background: var(--ink);
+            color: #fff;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background .2s, transform .2s
+        }
+
+        .submit:hover {
+            background: var(--accent-dark);
+            transform: translateY(-1px)
+        }
+
+        .small-note {
+            text-align: center;
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 12px
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px 16px 38px;
+            color: var(--muted);
+            font-size: 13px
+        }
+
+        @media(min-width:900px) {
+            .form-card {
+                padding: 44px 54px
+            }
+
+            .grid-2 {
+                gap: 0 24px
+            }
+        }
+
+        @media(max-width:768px) {
+            .hamburger {
+                display: block
+            }
+
+            header nav {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 280px;
+                max-width: 82vw;
+                height: 100vh;
+                height: 100dvh;
+                padding: 100px 28px 30px;
+                background: #fffaf7;
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 25px;
+                box-shadow: 8px 0 30px rgba(0, 0, 0, .13);
+                z-index: 1003;
+                overflow-y: auto;
+                transform: translateX(-110%);
+                visibility: hidden;
+                transition: transform .3s ease, visibility .3s
+            }
+
+            header nav.open {
+                transform: translateX(0);
+                visibility: visible
+            }
+
+            header nav a {
+                font-size: 17px
+            }
+
+            .menu-overlay.open {
+                display: block;
+                position: fixed;
+                inset: 0;
+                background: rgba(0, 0, 0, .38);
+                z-index: 1001
+            }
+
+            .logo {
+                font-size: 29px
+            }
+
+            .hero {
+                padding-top: 42px
+            }
+        }
+
+        @media(max-width:560px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+                gap: 0
+            }
+
+            .form-head {
+                font-size: 10px
+            }
+
+            .category-panel {
+                padding: 16px
+            }
+
+            .choice span {
+                font-size: 13px;
+                padding: 8px 12px
+            }
+
+            main {
+                width: min(100% - 22px, 900px)
+            }
+        }
+
+        /* ===== Design nou (sub header) ===== */
+        main {
+            width: min(100% - 28px, 860px)
+        }
+
+        #orderForm {
+            display: grid;
+            gap: 18px
+        }
+
+        .card,
+        .explore {
+            background: #d45a9188;
+            border: 1px solid var(--line);
+            border-radius: 22px;
+            padding: clamp(18px, 4vw, 32px);
+            box-shadow: var(--shadow)
+        }
+
+        .explore {
+            margin-bottom: 18px;
+            text-align: center
+        }
+
+        .explore h2 {
+            font-size: 23px;
+            font-weight: 500
+        }
+
+        .explore p {
+            color: var(--muted);
+            font-size: 14px;
+            margin: 6px 0 18px
+        }
+
+        .explore-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 11px
+        }
+
+        .explore-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            padding: 18px 8px;
+            background: var(--soft);
+            border: 1.5px solid var(--line);
+            border-radius: 17px;
+            text-decoration: none;
+            color: var(--ink);
+            transition: .2s
+        }
+
+        .explore-card:hover,
+        .explore-card:focus-visible {
+            border-color: var(--accent);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow)
+        }
+
+        .explore-card i {
+            font-style: normal;
+            font-size: 34px
+        }
+
+        .explore-card small {
+            font: 12px Arial, sans-serif;
+            color: var(--accent-dark)
+        }
+
+        .card .step {
+            margin: 0 0 20px
+        }
+
+        .card .step-number {
+            background: var(--accent-dark)
+        }
+
+        .category-panel {
+            padding: 0;
+            border: 0;
+            background: none;
+            margin: 0
+        }
+
+        fieldset.field legend {
+            padding: 0
+        }
+
+        .choice span {
+            gap: 6px;
+        }
+
+        .choice span:hover {
+            border-color: var(--accent)
+        }
+
+        .cats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr)
+        }
+
+        .cats .choice span {
+            width: 100%;
+            justify-content: center;
+            border-radius: 13px;
+            min-height: 50px
+        }
+
+        .invalid .error {
+            display: block
+        }
+
+        .sr {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip-path: inset(50%)
+        }
+
+        .send {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px
+        }
+
+        .submit.whatsapp {
+            background: #176b4d
+        }
+
+        .submit.messenger {
+            background: #0866d9
+        }
+
+        .submit:hover {
+            filter: brightness(.9)
+        }
+
+        dialog {
+            width: min(100% - 28px, 440px);
+            margin: auto;
+            padding: 24px;
+            border: 0;
+            border-radius: 20px;
+            color: var(--ink)
+        }
+
+        dialog::backdrop {
+            background: rgba(0, 0, 0, .4)
+        }
+
+        dialog h2 {
+            font-weight: 500;
+            margin-bottom: 8px
+        }
+
+        dialog p {
+            font-size: 14px;
+            margin-bottom: 14px
+        }
+
+        dialog textarea {
+            min-height: 190px !important;
+            font-size: 13px;
+            margin-bottom: 14px
+        }
+
+        dialog a.submit {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: #fff;
+            text-align: center
+        }
+
+        .close {
+            display: block;
+            margin: 12px auto 0;
+            padding: 10px;
+            border: 0;
+            background: none;
+            color: var(--muted);
+            cursor: pointer;
+            text-decoration: underline
+        }
+
+        @media(max-width:640px) {
+
+            .explore-grid,
+            .cats {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .send {
+                grid-template-columns: 1fr
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="logo">Celami Cakes</div>
+        <nav id="menu" aria-label="Meniu principal">
+            <a href="#acasa">Acasă</a>
+            <a href="#comanda">Comandă</a>
+            <a href="#categorii">Categorii</a>
+            <a href="#contact">Contact</a>
+        </nav>
+        <button class="hamburger" type="button" aria-label="Deschide meniul" aria-controls="menu" aria-expanded="false">
+            <span aria-hidden="true"></span>
+        </button>
+    </header>
+    <div class="menu-overlay" aria-hidden="true"></div>
+
+    <section class="hero" id="acasa">
+        <div class="eyebrow">Celami Cakes</div>
+        <h1>Spune-ne ce îți dorești</h1>
+        <p>Alege categoria, completează detaliile și trimite cererea pe WhatsApp sau Messenger.</p>
+    </section>
+
+    <main id="comanda">
+        <section class="explore" aria-labelledby="exploreTitle">
+            <h2 id="exploreTitle">Vezi produsele noastre</h2>
+            <p>Apasă pe o categorie ca să vezi produsele. Categoria se va selecta automat în formular.</p>
+            <div class="explore-grid">
+                <a class="explore-card" href="torturi.html" data-category="Torturi"><i></i><b>Torturi</b><small>Vezi
+                        torturile →</small></a>
+                <a class="explore-card" href="prajituri.html"
+                    data-category="Prăjituri"><i></i><b>Prăjituri</b><small>Vezi prăjiturile →</small></a>
+                <a class="explore-card" href="candybar.html"
+                    data-category="Candybar"><i></i><b>Candybar</b><small>Vezi candybar →</small></a>
+                <a class="explore-card" href="vitrina.html" data-category="Vitrină"><i></i><b>Vitrină</b><small>Vezi
+                        vitrina →</small></a>
+            </div>
+        </section>
+
+        <form id="orderForm" novalidate>
+            <section class="card" id="categorii">
+                <div class="step"><span class="step-number">1</span>
+                    <h2>Alege categoria</h2>
+                </div>
+                <fieldset>
+                    <legend class="sr">Ce dorești să comanzi?</legend>
+                    <div class="choices cats">
+                        <label class="choice"><input type="radio" name="category" value="Torturi" checked><span>
+                                Torturi</span></label>
+                        <label class="choice"><input type="radio" name="category" value="Prăjituri"><span>
+                                Prăjituri</span></label>
+                        <label class="choice"><input type="radio" name="category" value="Candybar"><span>
+                                Candybar</span></label>
+                        <label class="choice"><input type="radio" name="category" value="Vitrină"><span>
+                                Vitrină</span></label>
+                    </div>
+                </fieldset>
+            </section>
+
+            <section class="card">
+                <div class="step"><span class="step-number">2</span>
+                    <h2>Detalii comandă</h2>
+                </div>
+                <div class="field"><label for="chosenProduct">Produs sau model ales <span
+                            class="optional">(opțional)</span></label>
+                    <input id="chosenProduct" type="text" placeholder="Ex. Tort Biscoff">
+                    <small class="hint">(Dacă nu știi dute la <a href="#exploreTitle">Vezi produsele Noastre)</a></small>
+                </div>
+                
+
+                <div class="category-panel" data-panel="Torturi">
+                    <fieldset class="field">
+                        <legend>Ocazia <span class="optional">(opțional)</span></legend>
+                        <div class="choices" data-radios="occasion"
+                            data-values="Aniversare copii|Majorat|Botez|Nuntă|Aniversare|Altă ocazie"></div>
+                    </fieldset>
+                    <fieldset class="field">
+                        <legend>Gramaj estimat</legend>
+                        <div class="choices" data-radios="weight"
+                            data-values="1 kg|1,5 kg|2 kg|2,5 kg|3 kg|4 kg|5 kg|Nu știu încă"></div>
+                        <small class="hint">Dacă nu știi gramajul, scrie numărul aproximativ de persoane la model sau
+                            inspirație.</small>
+                    </fieldset>
+                    <div class="grid-2">
+                        <div class="field"><label for="cakeTaste">Compoziția <span
+                                    class="optional">(opțional)</span></label><input id="cakeTaste" type="text"
+                                placeholder="Ex. ciocolată cu fructe, Biscoff">
+                                <small class="hint">Dacă nu știți lăsați gol si vă propunem noi</small>
+                            </div>
+                                
+                        <div class="field"><label for="cakeDecor">Decorul <span
+                                    class="optional">(opțional)</span></label><input id="cakeDecor" type="text"
+                                placeholder="Ex. culori, temă, personaje"></div>
+                    </div>
+                    <div class="field"><label for="cakeModel">Model sau inspirație <span
+                                class="optional">(opțional)</span></label><textarea id="cakeModel"
+                            placeholder="Ex. Trimit poză/Alegeți voi, dupa temă"></textarea></div>
+                    <div class="notice">Pentru torturi, te rugăm să trimiți cererea cu cel puțin 3 zile înainte.
+                        Fotografiile de inspirație le poți atașa în conversație.</div>
+                </div>
+
+                <div class="category-panel" data-panel="Prăjituri" hidden>
+                    <div class="field"><label for="cakeType">Ce fel de prăjituri dorești?</label><input id="cakeType"
+                            type="text" placeholder="Ex. asortate, mini prăjituri"></div>
+                    <div class="grid-2">
+                        <div class="field"><label for="cakeAmount">Cantitate aproximativă</label><input id="cakeAmount"
+                                type="text" placeholder="Ex. 2 kg, 30 bucăți"></div>
+                        <div class="field"><label for="cakeVariety">Sortimente preferate <span
+                                    class="optional">(opțional)</span></label><input id="cakeVariety" type="text"
+                                placeholder="Scrie sortimentele dorite"></div>
+                    </div>
+                    <div class="field"><label for="cakeExtra">Alte detalii <span
+                                class="optional">(opțional)</span></label><textarea id="cakeExtra"
+                            placeholder="Scrie orice detaliu important."></textarea></div>
+                </div>
+
+                <div class="category-panel" data-panel="Candybar" hidden>
+                    <div class="grid-2">
+                        <div class="field"><label for="eventDate">Data evenimentului</label><input id="eventDate"
+                                type="date"></div>
+                        <div class="field"><label for="guestCount">Număr aproximativ de invitați</label><input
+                                id="guestCount" type="number" min="1" max="2000" placeholder="Ex. 80"></div>
+                    </div>
+                    <div class="field"><label for="eventPlace">Locația evenimentului <span
+                                class="optional">(opțional)</span></label><input id="eventPlace" type="text"
+                            placeholder="Localitate / sală / adresă"></div>
+                    <div class="field"><label for="candyDetails">Ce îți dorești? <span
+                                class="optional">(opțional)</span></label><textarea id="candyDetails"
+                            placeholder="Temă, culori, tipuri de deserturi."></textarea></div>
+                </div>
+
+                <div class="category-panel" data-panel="Vitrină" hidden>
+                    <div class="field"><label for="displayProduct">Ce produs dorești?</label><input id="displayProduct"
+                            type="text" placeholder="Scrie produsul sau sortimentul"></div>
+                    <div class="field"><label for="displayQuantity">Cantitate</label><input id="displayQuantity"
+                            type="text" placeholder="Ex. 4 bucăți, 1 cutie"></div>
+                    <div class="notice">Produsele din vitrină pot varia. Îți vom confirma disponibilitatea în
+                        conversație.</div>
+                </div>
+            </section>
+
+            <section class="card">
+                <div class="step"><span class="step-number">3</span>
+                    <h2>Ridicarea comenzii</h2>
+                </div>
+                <div class="grid-2">
+                    <div class="field" id="dateField"><label for="pickupDate">Data dorită</label><input id="pickupDate"
+                            type="date" required>
+                        <small class="hint">Duminica cofetăria este închisă.</small>
+                        <p class="error">Alege o dată validă (nu în trecut și nu duminica).</p>
+                    </div>
+                    <div class="field"><label for="pickupTime">Ora <span class="optional">(opțional)</span></label>
+                        <select id="pickupTime">
+                            <option value="">Oricând în program</option>
+                            <option>9:00 – 11:00</option>
+                            <option>11:00 – 13:00</option>
+                            <option>13:00 – 15:00</option>
+                            <option>15:00 – 17:00 (L–V)</option>
+                            <option>17:00 – 19:00 (L–V)</option>
+                        </select>
+                    </div>
+                </div>
+                <fieldset class="field">
+                    <legend>De la ce cofetărie ridici comanda?</legend>
+                    <div class="choices">
+                        <label class="choice"><input type="radio" name="location" value="Blaj, Str. Astra 24"><span>📍
+                                Blaj, Str. Astra 24</span></label>
+                        <label class="choice"><input type="radio" name="location" value="Mediaș, Str. Mihai Eminescu 14"
+                                checked><span>📍 Mediaș, Str. Mihai Eminescu 14</span></label>
+                    </div>
+                </fieldset>
+            </section>
+
+            <section class="card">
+                <div class="step"><span class="step-number">4</span>
+                    <h2>Date de contact</h2>
+                </div>
+                <div class="grid-2">
+                    <div class="field" id="nameField"><label for="customerName">Numele tău</label><input
+                            id="customerName" type="text" autocomplete="name" placeholder="Prenume și nume" required>
+                        <p class="error">Completează numele.</p>
+                    </div>
+                    <div class="field" id="phoneField"><label for="customerPhone">Număr de telefon</label><input
+                            id="customerPhone" type="tel" autocomplete="tel" inputmode="tel" placeholder="07__ ___ ___"
+                            required>
+                             <small class="hint">Ca să vă putem suna dacă avem o întrebare</small>
+                        <p class="error">Introdu un număr de telefon valid.</p>
+                    </div>
+                </div>
+                <div class="field"><label for="generalNotes">Alte informații <span
+                            class="optional">(opțional)</span></label><textarea id="generalNotes"
+                        placeholder="Mai ai ceva de adăugat?  "></textarea></div>
+            </section>
+
+            <section class="card">
+                <div class="step"><span class="step-number">5</span>
+                    <h2>Trimite cererea</h2>
+                </div>
+                <div class="send">
+                    <button class="submit whatsapp" type="submit" value="whatsapp">Trimite pe WhatsApp</button>
+                    
+                </div>
+                <p class="small-note">Pe WhatsApp mesajul apare gata scris. Pe Messenger îl copiezi cu un buton și îl
+                    lipești în conversație.</p>
+            </section>
+        </form>
+    </main>
+
+
+    <footer id="contact">Celami Cakes · Pentru întrebări: <a href="tel:+40746050298">0746 050 298</a></footer>
+
+    <script>
+        // ===== SETĂRI =====
+        const WHATSAPP_NUMAR = "40746050298";
+        const MESSENGER_PAGINA = "NUMELE_PAGINII"; // din facebook.com/NUMELE_PAGINII
+
+        // Meniu mobil
+        const hamburger = document.querySelector(".hamburger");
+        const menu = document.querySelector("#menu");
+        const overlay = document.querySelector(".menu-overlay");
+
+        function closeMenu() {
+            menu.classList.remove("open");
+            overlay.classList.remove("open");
+            hamburger.classList.remove("active");
+            hamburger.setAttribute("aria-expanded", "false");
+            hamburger.setAttribute("aria-label", "Deschide meniul");
+            document.body.classList.remove("menu-open");
+        }
+        hamburger.addEventListener("click", () => {
+            const open = menu.classList.toggle("open");
+            overlay.classList.toggle("open", open);
+            hamburger.classList.toggle("active", open);
+            hamburger.setAttribute("aria-expanded", String(open));
+            hamburger.setAttribute("aria-label", open ? "Închide meniul" : "Deschide meniul");
+            document.body.classList.toggle("menu-open", open);
+        });
+        overlay.addEventListener("click", closeMenu);
+        menu.querySelectorAll("a").forEach(a => a.addEventListener("click", closeMenu));
+        document.addEventListener("keydown", e => { if (e.key === "Escape") closeMenu() });
+        window.addEventListener("resize", () => { if (innerWidth > 768) closeMenu() });
+
+        const $ = s => document.querySelector(s);
+
+        document.querySelectorAll("[data-radios]").forEach(box => {
+            box.innerHTML = box.dataset.values.split("|").map(v =>
+                `<label class="choice"><input type="radio" name="${box.dataset.radios}" value="${v}"><span>${v}</span></label>`).join("");
+        });
+
+        // Categorii
+        const KEY = "celamiCategorie";
+        const slug = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+        function setCategory(name) {
+            const radio = [...document.querySelectorAll('input[name="category"]')].find(r => slug(r.value) === slug(name || ""));
+            if (!radio) return;
+            radio.checked = true;
+            document.querySelectorAll("[data-panel]").forEach(p => p.hidden = p.dataset.panel !== radio.value);
+            try { localStorage.setItem(KEY, radio.value) } catch (e) { }
+        }
+        document.querySelectorAll('input[name="category"]').forEach(r => r.addEventListener("change", () => setCategory(r.value)));
+        document.querySelectorAll(".explore-card").forEach(a => a.addEventListener("click", () => setCategory(a.dataset.category)));
+
+        function restoreCategory() {
+            const params = new URLSearchParams(location.search);
+            let saved = null;
+            try { saved = localStorage.getItem(KEY) } catch (e) { }
+            setCategory(params.get("categorie") || saved || "Torturi");
+            if (params.get("produs")) $("#chosenProduct").value = params.get("produs");
+        }
+        restoreCategory();
+        window.addEventListener("pageshow", e => {
+            if (!e.persisted) return;
+            const c = $('input[name="category"]:checked');
+            if (c) setCategory(c.value);
+        });
+
+        // Dată: nu în trecut, nu duminica
+        const pickupDate = $("#pickupDate");
+        const today = new Date();
+        const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+        pickupDate.min = localToday;
+
+        function validDate(value) {
+            if (!value) return false;
+            const date = new Date(value + "T12:00:00");
+            return !Number.isNaN(date.getTime()) && value >= localToday && date.getDay() !== 0;
+        }
+
+        function buildMessage() {
+            const selected = n => $(`input[name="${n}"]:checked`)?.value || "Nespecificat";
+            const value = id => $("#" + id).value.trim() || "Nespecificat";
+            const category = selected("category");
+            const lines = ["Bună ziua! Doresc să fac o comandă la Celami Cakes.", "", "CATEGORIE: " + category];
+            if ($("#chosenProduct").value.trim()) lines.push("Produs / model ales: " + value("chosenProduct"));
+
+            if (category === "Torturi") {
+                lines.push("Ocazie: " + selected("occasion"), "Gramaj: " + selected("weight"), "Compoziție: " + value("cakeTaste"), "Decor: " + value("cakeDecor"), "Model / inspirație: " + value("cakeModel"));
+            } else if (category === "Prăjituri") {
+                lines.push("Tip prăjituri: " + value("cakeType"), "Cantitate: " + value("cakeAmount"), "Sortimente: " + value("cakeVariety"), "Detalii: " + value("cakeExtra"));
+            } else if (category === "Candybar") {
+                lines.push("Data evenimentului: " + value("eventDate"), "Număr invitați: " + value("guestCount"), "Locație eveniment: " + value("eventPlace"), "Preferințe: " + value("candyDetails"));
+            } else {
+                lines.push("Produs: " + value("displayProduct"), "Cantitate: " + value("displayQuantity"));
+            }
+
+            lines.push("", "DATA RIDICĂRII: " + pickupDate.value, "ORA: " + ($("#pickupTime").value || "Oricând în program"),
+                "COFETĂRIE: " + selected("location"), "", "NUME: " + value("customerName"), "TELEFON: " + value("customerPhone"),
+                "ALTE INFORMAȚII: " + value("generalNotes"));
+            return lines.join("\n");
+        }
+
+        $("#orderForm").addEventListener("submit", event => {
+            event.preventDefault();
+            const checks = {
+                dateField: validDate(pickupDate.value),
+                nameField: !!$("#customerName").value.trim(),
+                phoneField: $("#customerPhone").value.replace(/\D/g, "").length >= 10
+            };
+            Object.entries(checks).forEach(([id, ok]) => $("#" + id).classList.toggle("invalid", !ok));
+            const bad = $(".field.invalid");
+            if (bad) { bad.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+
+            const message = buildMessage();
+            if (event.submitter?.value === "messenger") {
+                $("#messengerText").value = message;
+                $("#messengerGo").href = "https://m.me/" + MESSENGER_PAGINA;
+                $("#messengerBox").showModal();
+            } else {
+                window.open("https://wa.me/40774527728" + WHATSAPP_NUMAR + "?text=" + encodeURIComponent(message), "_blank", "noopener,noreferrer");
+            }
+        });
+
+        $("#messengerGo").addEventListener("click", () => {
+            const box = $("#messengerText");
+            box.select();
+            if (navigator.clipboard) navigator.clipboard.writeText(box.value).catch(() => document.execCommand("copy"));
+            else document.execCommand("copy");
+        });
+    </script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css">
+<script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/l10n/ro.js"></script>
+<script>
+    const setariData = {
+        locale: "ro",
+        dateFormat: "Y-m-d",
+        altInput: true,
+        altFormat: "d/m/Y",
+        minDate: "today",
+        disableMobile: true
+    };
+    flatpickr("#pickupDate", { ...setariData, disable: [d => d.getDay() === 0] })
+        .altInput.placeholder = "zi/lună/an";
+    flatpickr("#eventDate", setariData).altInput.placeholder = "zi/lună/an";
+</script>
+</body>
+
+</html>

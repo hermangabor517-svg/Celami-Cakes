@@ -298,9 +298,11 @@
         }
 
         .titlu-sectiune {
-            font-family: "Playfair Display", serif;
+           font-family: "Playfair Display", serif, bold;
             font-size: clamp(29px, 4vw, 43px);
             margin-bottom: 15px;
+            background-color: #d38725b8;
+            border-radius: 3px;
         }
 
         .descriere {
@@ -452,18 +454,137 @@
             padding: 70px 20px;
             text-align: center;
             background: #fff;
+
         }
 
-        .contact p:not(.subtitlu) {
-            color: #78655f;
-            margin: 18px auto 25px;
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&display=swap');
 
-            max-width: 600px;
+        .IMG-VEZI {
+            position: relative;
+            display: inline-block;
+            width: 390px;
+            /* Ajustează la lățimea totală dorită */
+            height: 260px;
+            /* Ajustează la înălțimea imaginii */
         }
+
+        .IMG-VEZI img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 280px;
+            /* Lățimea imaginii */
+            height: 100%;
+            object-fit: cover;
+            border-radius: 16px;
+            z-index: 1;
+            /* Imaginea intră SUB buton */
+            transition: transform 1.55s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Rază albă mai largă, DOAR pe partea dreaptă a imaginii */
+        .IMG-VEZI::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 280px;
+            /* Același width ca img */
+            height: 100%;
+            border-radius: 16px;
+            z-index: 2;
+            /* Peste imagine, dar SUB buton */
+            pointer-events: none;
+            opacity: 0;
+            background: linear-gradient(to left,
+                    rgba(255, 255, 255, 1) 0%,
+                    /* Alb plin chiar pe marginea din dreapta */
+                    rgba(255, 255, 255, 0.964) 35%,
+                    /* Alb foarte vizibil până la 35% din lățimea pozei */
+                    rgba(255, 255, 255, 0.804) 45%,
+                    /* Încă se vede clar până la 65% */
+                    rgba(255, 255, 255, 0) 90%);
+            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .vezi-mai-multe {
+            position: absolute;
+            right: 40px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 3;
+            /* Butonul stă PESTE imagine și peste raza albă */
+            width: 66px;
+            height: 66px;
+            border: 1px solid #ffffff;
+            border-radius: 50%;
+            background-color: #0b0b0c;
+            color: #ffffff;
+            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            line-height: 1.2;
+            text-align: center;
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+            transition: background-color 0.35s ease,
+                color 0.35s ease,
+                border-color 0.35s ease;
+        }
+
+        .vezi-mai-multe:hover {
+            background-color: #ffffff;
+            color: #0b0b0c;
+            border: 2px solid #0b0b0c;
+            border-color: rgba(11, 11, 12, 0.14);
+            /* Contur discret ca să se vadă clar marginea butonului pe fundal alb */
+        }
+
+        .vezi-mai-multe:active {
+            transform: translateY(-50%) scale(1.12);
+            /* Mărește butonul cu ~12% la apăsare */
+        }
+
+        /* Când pui cursorul pe buton: imaginea + raza albă trec pe sub buton */
+        .IMG-VEZI:has(.vezi-mai-multe:hover) img,
+        .IMG-VEZI:has(.vezi-mai-multe:hover)::after {
+            transform: translateX(90px);
+        }
+
+        /* Raza albă devine vizibilă pe dreapta și apoi se pierde treptat */
+        .IMG-VEZI:has(.vezi-mai-multe:hover)::after {
+            animation: razaDreaptaFade 1.11s ease-out forwards;
+        }
+
+        @keyframes razaDreaptaFade {
+            0% {
+                opacity: 0;
+            }
+
+            25% {
+                opacity: 1;
+                /* Rază albă puternică pe partea dreaptă */
+            }
+
+            100% {
+                opacity: 1;
+                /* Se pierde complet */
+            }
+        }
+
+
+        .contact h3 {
+            margin: 20px;
+            text-align: center;
+            font-size: 22px;
+            background-color: #ffc2c281;
+        }
+
 
         /* Sub 780px (mobil) */
         footer {
-            background: #49271f;
+            background: #155129;
             color: #f9eae4;
             display: flex;
             flex-direction: column;
@@ -654,7 +775,7 @@
             }
         }
 
-       /* Adaugă această animație în fișierul CSS */
+        /* Adaugă această animație în fișierul CSS */
         @keyframes pulse-zoom {
             0% {
                 transform: scale(1);
@@ -667,7 +788,7 @@
 
             100% {
                 transform: scale(1);
-            } 
+            }
         }
 
         /* Aplică animația pe butonul tău (poți păstra stilurile vechi și doar să adaugi linia cu animation) */
@@ -713,7 +834,465 @@
             font-size: 14px;
             gap: 6px;
         }
-        
+
+        .vitrina {
+            border-radius: 70px;
+        }
+
+        /* =========================================================
+   TOT CODUL CSS DE ADAPTARE (PC + TABLETĂ + TELEFON)
+   ========================================================= */
+
+        @keyframes slideInLeft2 {
+            0% {
+                transform: translateX(120px);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateX(0px);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideInLeft1 {
+            0% {
+                transform: translateY(-50%) translateX(-160px);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-50%) translateX(0px);
+                opacity: 1;
+            }
+        }
+
+        @keyframes pulse-zoom {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.12);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes razaDreaptaFade {
+            0% {
+                opacity: 0;
+            }
+
+            25% {
+                opacity: 1;
+            }
+
+            100% {
+                opacity: 1;
+            }
+        }
+
+        /* LOCAȚIILE NOASTRE: mai mari și în linie pe laptop / PC */
+        @media (min-width: 1025px) {
+            .contact {
+                padding: 85px 6%;
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                align-items: flex-start;
+                column-gap: 48px;
+                row-gap: 16px;
+            }
+
+            .contact .titlu-sectiune {
+                width: 100%;
+                flex-basis: 100%;
+                text-align: center;
+                margin-bottom: 12px;
+            }
+
+            .contact h3 {
+                order: 1;
+                flex: 0 0 calc(50% - 24px);
+                max-width: 490px;
+                text-align: center;
+                margin: 0 0 10px;
+                font-size: 26px;
+            }
+
+            .contact .IMG-VEZI {
+                order: 2;
+                flex: 0 0 calc(50% - 24px);
+                width: 490px;
+                max-width: 100%;
+                height: 325px;
+                margin: 0;
+            }
+
+            .contact .IMG-VEZI img,
+            .contact .IMG-VEZI::after {
+                width: 355px;
+            }
+
+            .contact .vezi-mai-multe {
+                width: 76px;
+                height: 76px;
+                right: 36px;
+                font-size: 1rem;
+            }
+        }
+
+
+        /* ADAPTARE PC & TABLETĂ (>= 769px) */
+        @media (min-width: 769px) {
+            header {
+                padding: 16px 6%;
+                min-height: 76px;
+                gap: 24px;
+                background: rgba(255, 255, 255, 0.96);
+                backdrop-filter: blur(8px);
+                -webkit-backdrop-filter: blur(8px);
+                border-bottom: 1px solid rgba(73, 39, 31, 0.08);
+            }
+
+
+            header .logo {
+                position: static;
+                transform: none;
+                margin: 0 auto;
+                font-size: 38px;
+                letter-spacing: 0.5px;
+                transition: transform 0.25s ease;
+            }
+
+            header .logo:hover {
+                transform: scale(1.03);
+            }
+
+            header nav {
+                gap: 26px;
+                flex-shrink: 0;
+            }
+
+            header nav a {
+                font-size: 14.5px;
+                font-weight: 500;
+                padding: 6px 2px;
+                position: relative;
+                white-space: nowrap;
+            }
+
+            header nav a::after {
+                content: "";
+                position: absolute;
+                left: 0;
+                bottom: 0;
+                width: 0;
+                height: 2px;
+                background: #c27d7d;
+                border-radius: 2px;
+                transition: width 0.25s ease;
+            }
+
+            header nav a:hover {
+                color: #a95f50;
+            }
+
+            header nav a:hover::after {
+                width: 100%;
+            }
+
+            .categori {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 24px;
+                align-items: stretch;
+                max-width: 1200px;
+                margin: 0 auto;
+            }
+
+            .boxuri {
+                width: 100%;
+                background: #fff;
+                padding: 18px 20px;
+                gap: 18px;
+                border-radius: 24px;
+                box-shadow: 0 8px 22px rgba(73, 39, 31, 0.05);
+                transition: transform 0.25s ease, box-shadow 0.25s ease;
+                cursor: pointer;
+            }
+
+            .boxuri:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 14px 28px rgba(73, 39, 31, 0.11);
+            }
+
+            .boxuri img {
+                max-width: 200px;
+                height: 175px;
+                margin: 0;
+                flex-shrink: 0;
+            }
+
+            .box-text {
+                flex: 1;
+            }
+
+            .boxuri:hover .vezi {
+                background-color: #d78b7c;
+                color: #fff;
+            }
+
+            footer {
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: space-between;
+                align-items: flex-start;
+                padding: 38px 95px 38px 6%;
+                gap: 32px;
+            }
+
+            .t-operator {
+                min-width: 250px;
+            }
+        }
+
+        /* ADAPTARE PC MARE (>= 1025px) */
+        @media (min-width: 1025px) {
+            .pag1 {
+                padding: 20px 6%;
+            }
+
+            .img1 {
+                height: 640px;
+                max-width: 1400px;
+                margin: 0 auto;
+                box-shadow: 0 18px 40px rgba(73, 39, 31, 0.12);
+            }
+
+            .hero-content {
+                left: 8%;
+                max-width: 620px;
+            }
+
+            .despre {
+                padding: 85px 10%;
+                gap: 65px;
+            }
+
+            .despre img {
+                height: 430px;
+                box-shadow: 0 14px 32px rgba(73, 39, 31, 0.12);
+            }
+
+            .despre>div {
+                max-width: 540px;
+            }
+
+            .pag2 {
+                padding: 90px 10%;
+            }
+
+            .categori {
+                gap: 28px;
+            }
+
+            .contact {
+                padding: 85px 10%;
+            }
+
+            .contact h3 {
+                text-align: center;
+                margin: 32px auto 16px;
+                font-size: 24px;
+            }
+
+            .IMG-VEZI {
+                margin: 0 auto 20px;
+            }
+        }
+
+        /* ADAPTARE TABLETĂ (769px - 1024px) */
+        @media (min-width: 769px) and (max-width: 1024px) {
+            header {
+                padding: 14px 4%;
+                gap: 14px;
+            }
+
+            header .logo {
+                font-size: 30px;
+            }
+
+            header nav {
+                gap: 14px;
+            }
+
+            header nav a {
+                font-size: 13px;
+            }
+
+            .img1 {
+                height: 500px;
+            }
+
+            .despre {
+                gap: 28px;
+                padding: 55px 5%;
+            }
+
+            .despre img {
+                height: 310px;
+            }
+
+            .pag2 {
+                padding: 60px 5%;
+            }
+
+            .categori {
+                gap: 16px;
+            }
+
+            .boxuri {
+                padding: 14px;
+                gap: 12px;
+            }
+
+            .boxuri img {
+                max-width: 150px;
+                height: 145px;
+            }
+
+            .box-text {
+                padding: 10px;
+            }
+
+            .box-text h3 {
+                font-size: 18px;
+            }
+        }
+
+        /* ADAPTARE TELEFON (<= 768px) */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            header nav {
+                display: flex;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 280px;
+                max-width: 82vw;
+                height: 100vh;
+                height: 100dvh;
+                padding: 100px 28px 30px;
+                background: #fffaf7;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 28px;
+                box-shadow: 8px 0 30px #00000020;
+                z-index: 1003;
+                overflow-y: auto;
+                transform: translateX(-110%);
+                visibility: hidden;
+                transition: transform .3s ease, visibility .3s ease;
+            }
+
+            header nav.open {
+                transform: translateX(0);
+                visibility: visible;
+            }
+
+            header nav a {
+                color: #49271f;
+                font-size: 17px;
+            }
+
+            .menu-overlay.open {
+                display: block;
+                position: fixed;
+                inset: 0;
+                background: #00000055;
+                z-index: 1001;
+            }
+
+            .logo {
+                font-size: 30px;
+            }
+
+            .pag1 {
+                padding: 10px;
+            }
+
+            .img1 {
+                height: 520px;
+                border-radius: 12px;
+            }
+
+            .hero-overlay {
+                background: linear-gradient(90deg, rgba(42, 20, 16, .67), rgba(42, 20, 16, .25));
+            }
+
+            .hero-content {
+                left: 7%;
+                right: 7%;
+            }
+
+            .hero-content h1 {
+                font-size: 37px;
+            }
+
+            .hero-content p {
+                font-size: 15px;
+            }
+
+            .pag2 {
+                padding: 55px 5%;
+            }
+
+            .categori {
+                gap: 12px;
+            }
+
+            .boxuri img {
+                height: 155px;
+            }
+
+            .box-text {
+                padding: 13px;
+            }
+
+            .box-text h3 {
+                font-size: 17px;
+            }
+
+            .box-text p {
+                font-size: 12px;
+            }
+
+            .despre {
+                grid-template-columns: 1fr;
+                padding: 45px 6%;
+            }
+
+            .despre img {
+                height: 280px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .hero-content h1 {
+                font-size: 32px;
+            }
+
+            .logo {
+                font-size: 27px;
+            }
+        }
     </style>
 </head>
 
@@ -725,6 +1304,7 @@
             <a href="#acasa">Acasă</a>
             <a href="#colectie">Colecție</a>
             <a href="#despre">Despre noi</a>
+            <a href="comenzi-fisa.html">Comandă</a>
             <a href="#contact">Contact</a>
         </nav>
 
@@ -805,28 +1385,44 @@
                     <a href="candybar.html" class="vezi">Descoperă →</a>
                 </div>
             </article>
+            <article class="boxuri" id="vitrina">
+                <img src="vitrina.jpg" alt="Prăjituri fine" class="vitrina">
+                <div class="box-text">
+                    <h3>Vitrină</h3>
+                    <a href="prajituri.html" class="vezi">Descoperă →</a>
+                </div>
+            </article>
+
 
 
         </div>
     </section>
 
 
-
     <!-- CONTACT -->
     <section class="contact" id="contact">
 
-        <h2 class="titlu-sectiune">Hai să alegem ceva dulce!</h2>
-        <p>
-            Pentru comenzi și detalii despre deserturi, contactează-ne și discutăm despre ceea ce îți dorești.
-        </p>
-        <!-- Înlocuiește acest buton cu un link de telefon sau Instagram când ai datele -->
-
+        <h2 class="titlu-sectiune">LOCAȚIILE NOASTRE!</h2>
+        <h3>Cofetăria din Mediaș</h3>
+        <div class="IMG-VEZI">
+            <img src="medias-sala.webp" alt="medias-img">
+            <button class="vezi-mai-multe">Vezi mai <br> multe</button>
+        </div>
+        <h3>Cofetăria din Mediaș</h3>
+        <div class="IMG-VEZI">
+            <img src="medias-sala.webp" alt="medias-img">
+            <button class="vezi-mai-multe">Vezi mai <br> multe</button>
+        </div>
     </section>
+
 
     <footer>
         <div class="prog">
             <h2>PROGRAM</h2>
             <div class="bprog">
+                <h2>Mediaș</h2>
+                <p>Str. Mihai Eminescu nr. 14, Mediaș, brsub Cupolă, lângă piață,
+                </p>
                 <p>Luni-Vineri: <i>08:00-18:00</i></p>
                 <p>Sâmbătă-Duminică: <i> închis </i></p>
             </div>

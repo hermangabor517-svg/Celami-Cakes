@@ -1,0 +1,589 @@
+
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Celami Cakes</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #f9f3f0;
+            color: #49271f;
+            font-family: Georgia, serif;
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        body.menu-open {
+            overflow: hidden;
+        }
+
+        /* HEADER */
+        header {
+            background: #fff;
+            padding: 14px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            position: sticky;
+            top: 0;
+            z-index: 1002;
+            box-shadow: 0 2px 12px rgba(73, 39, 31, 0.08);
+        }
+
+        .logo {
+            font-family: "Brush Script MT", cursive, Georgia, serif;
+            font-size: 36px;
+            color: #49271f;
+            white-space: nowrap;
+        }
+
+        /* MENIU DESKTOP */
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #49271f;
+            font-size: 15px;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: #c27d7d;
+        }
+
+        .hamburger {
+            display: none;
+            width: 44px;
+            height: 44px;
+            flex: 0 0 44px;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #49271f;
+            border-radius: 8px;
+            background: #fff;
+            cursor: pointer;
+            position: relative;
+            z-index: 1004;
+        }
+
+        .hamburger span,
+        .hamburger span::before,
+        .hamburger span::after {
+            display: block;
+            position: absolute;
+            width: 22px;
+            height: 2px;
+            background: #49271f;
+            border-radius: 2px;
+            transition: transform 0.25s, top 0.25s, background 0.25s;
+        }
+
+        .hamburger span::before,
+        .hamburger span::after {
+            content: "";
+            left: 0;
+        }
+
+        .hamburger span::before {
+            top: -7px;
+        }
+
+        .hamburger span::after {
+            top: 7px;
+        }
+
+        .hamburger.active span {
+            background: transparent;
+        }
+
+        .hamburger.active span::before {
+            top: 0;
+            transform: rotate(45deg);
+        }
+
+        .hamburger.active span::after {
+            top: 0;
+            transform: rotate(-45deg);
+        }
+
+        .menu-overlay {
+            display: none;
+        }
+
+        /* TITLURI */
+        h2 {
+            text-align: center;
+            margin: 20px;
+            font-size: 40px;
+        }
+
+        /* GALERIE FOTO */
+        .imagini {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            place-items: center;
+            width: min(1180px, 100%);
+            margin: 0 auto;
+            padding: 0 24px;
+            gap: 18px;
+        }
+
+        .imagini img {
+            width: 100%;
+            height: clamp(230px, 30vw, 390px);
+            object-fit: cover;
+            border-radius: 12px;
+            display: block;
+        }
+
+        .imagini img:first-child {
+            grid-column: 1 / -1;
+            height: clamp(300px, 39vw, 500px);
+        }
+
+        /* FONT */
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+        /* DESCRIERE */
+        .descriere {
+            width: min(680px, calc(100% - 40px));
+            margin: 28px auto 0;
+            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+            font-size: clamp(1rem, 1.3vw, 1.15rem);
+            font-weight: 400;
+            line-height: 1.75;
+            letter-spacing: 0.01em;
+            color: #262626;
+            text-wrap: pretty;
+        }
+
+        /* LOCATIE */
+        .locatie {
+            max-width: 480px;
+            width: 90%;
+            margin: 42px auto;
+            padding: 28px 32px;
+            background-color: #ffffff;
+            border: 1.5px solid #e6e1dc;
+            border-radius: 22px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+            text-align: center;
+            color: #1f1f1f;
+        }
+
+        .locatie h2 {
+            margin: 0 0 12px;
+            font-size: 1.65rem;
+            font-weight: 700;
+            color: #111111;
+        }
+
+        .locatie p {
+            margin: 0 0 18px;
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #4a4a4a;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e8e2dc;
+        }
+
+        .locatie .orar {
+            display: block;
+            margin: 18px 0 0;
+            padding-top: 8px;
+            font-size: 0.95rem;
+            line-height: 1.85;
+            color: #2b2b2b;
+        }
+
+        .locatie .orar b {
+            font-weight: 600;
+            color: #000000;
+        }
+
+        /* BUTOANE CONTACT */
+        .butoane {
+            width: min(1000px, calc(100% - 40px));
+            margin: 30px auto 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .butoane .btn {
+            min-height: 52px;
+            min-width: 180px;
+            padding: 14px 23px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            border: 1.5px solid #49271f;
+            border-radius: 12px;
+            background: #fff;
+            color: #49271f;
+            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+            font-size: 15px;
+            font-weight: 600;
+            text-decoration: none;
+            letter-spacing: 0.01em;
+            box-shadow: 0 5px 16px rgba(73, 39, 31, 0.07);
+            transition: background .2s ease, color .2s ease,
+                transform .2s ease, box-shadow .2s ease;
+        }
+
+        .butoane .btn-plin {
+            background: #49271f;
+            color: #fff;
+        }
+
+        .butoane .btn:hover {
+            background: #c27d7d;
+            border-color: #c27d7d;
+            color: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 9px 22px rgba(73, 39, 31, 0.15);
+        }
+
+        .butoane .ico {
+            width: 19px;
+            height: 19px;
+            flex: 0 0 19px;
+        }
+
+        /* TABLETA SI MOBIL */
+        @media (max-width: 768px) {
+
+            .hamburger {
+                display: flex;
+            }
+
+            header {
+                padding: 12px 5%;
+            }
+
+            header nav {
+                display: flex;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 260px;
+                max-width: 80vw;
+                height: 100vh;
+                height: 100dvh;
+                padding: 90px 24px 30px;
+                background: #fffaf7;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 24px;
+                box-shadow: 8px 0 30px rgba(0, 0, 0, 0.15);
+                z-index: 1003;
+                overflow-y: auto;
+                transform: translateX(-110%);
+                visibility: hidden;
+                transition: transform .3s ease, visibility .3s ease;
+            }
+
+            header nav.open {
+                transform: translateX(0);
+                visibility: visible;
+            }
+
+            header nav a {
+                font-size: 18px;
+            }
+
+            .menu-overlay.open {
+                display: block;
+                position: fixed;
+                inset: 0;
+                background: rgba(0, 0, 0, 0.4);
+                z-index: 1001;
+            }
+
+            .logo {
+                font-size: 28px;
+            }
+
+            .boxuri {
+                flex: 0 0 220px;
+            }
+
+            h2 {
+                font-size: clamp(28px, 6vw, 36px);
+                margin: 24px 12px 18px;
+            }
+
+            .imagini {
+                padding: 0 14px;
+                gap: 10px;
+            }
+
+            .imagini img {
+                height: clamp(150px, 34vw, 240px);
+                border-radius: 10px;
+            }
+
+            .imagini img:first-child {
+                height: clamp(210px, 55vw, 330px);
+            }
+
+            .descriere {
+                width: calc(100% - 32px);
+                margin: 22px auto 0;
+                font-size: 1rem;
+                line-height: 1.7;
+            }
+
+            .locatie {
+                margin: 30px auto;
+                padding: 24px 22px;
+            }
+
+            .butoane {
+                width: calc(100% - 32px);
+                margin: 26px auto 42px;
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px;
+            }
+
+            .butoane .btn {
+                width: 100%;
+                min-width: 0;
+                min-height: 50px;
+                padding: 12px 10px;
+                gap: 8px;
+                font-size: 14px;
+                border-radius: 11px;
+            }
+        }
+
+        /* TELEFOANE MICI */
+        @media (max-width: 420px) {
+
+            .imagini {
+                grid-template-columns: 1fr 1fr;
+                padding: 0 12px;
+                gap: 8px;
+            }
+
+            .imagini img {
+                height: 145px;
+            }
+
+            .imagini img:first-child {
+                height: 220px;
+            }
+
+            .butoane {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .butoane .btn {
+                min-height: 48px;
+            }
+
+            .locatie {
+                padding: 22px 18px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .butoane .btn {
+                transition: none;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">Celami Cakes</div>
+
+        <nav id="menu" aria-label="Meniu principal">
+            <a href="#acasa">Acasă</a>
+            <a href="#colectie">Colecție</a>
+            <a href="#despre">Despre noi</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <button class="hamburger" type="button"
+            aria-label="Deschide meniul"
+            aria-controls="menu"
+            aria-expanded="false">
+            <span aria-hidden="true"></span>
+        </button>
+    </header>
+
+    <div class="menu-overlay" aria-hidden="true"></div>
+
+    <h2>Cofetaria din Mediaș</h2>
+
+    <div class="imagini">
+        <img src="medias-sala.webp" alt="">
+        <img src="medias-arcada.webp" alt="">
+        <img src="vitrina-medias.jpg" alt="">
+    </div>
+
+    <div class="descriere">
+        <p>
+            Celami Cakes aduce în inima Mediașului bucuria deserturilor făcute cu grijă,
+            ingrediente alese și gust autentice. Fie că treci pragul cofetăriei pentru
+            o felie de prăjitură lângă cafea sau comanzi un tort pentru un moment special,
+            punem accent pe prospețime, echilibru de arome și detalii care transformă fiecare
+            zi obișnuită într-una dulce.
+        </p>
+    </div>
+
+    <div class="locatie">
+        <h2>Mediaș</h2>
+
+        <p>
+            Str. Mihai Eminescu nr. 14, Mediaș, sub Cupolă, lângă Piață.
+            Vitrina cu prăjituri, mese de marmură și cafea.
+        </p>
+
+        <p1 class="orar">
+            Luni - Vineri: <b>09:00 - 19:00</b> <br>
+            Sâmbătă: <b>09:00 - 15:00</b><br>
+            Duminică: <b>închis</b>
+        </p1>
+    </div>
+
+    <div class="butoane">
+
+        <a class="btn btn-plin" href="tel:+40746050298">
+            <svg class="ico" width="18" height="18" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" />
+            </svg>
+            Sună
+        </a>
+
+        <a class="btn btn-contur" href="https://wa.me/40746050298">
+            <svg class="ico" width="18" height="18" viewBox="0 0 24 24"
+                fill="currentColor" aria-hidden="true">
+                <path
+                    d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm5.5 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6a11
+                    11 0 0 1-4.2-3.7c-.3-.4-1-1.4-1-2.6 0-1.3.6-1.9.9-2.1.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2 0 .4 0 .5l-.4.5-.2.3c-.1.1-.2.3
+                    0 .5.2.4.8 1.3 1.6 2 1.1.9 1.9 1.2 2.2 1.3.2.1.4.1.5-.1l.7-.8c.2-.2.3-.2.5-.1l1.8.9c.2.1.4.2.4.3.1.1.1.5-.1 1.1Z" />
+            </svg>
+            WhatsApp
+        </a>
+
+        <a class="btn btn-contur"
+            href="https://www.facebook.com/profile.php?id=100070693806057"
+            target="_blank" rel="noopener">
+
+            <svg class="ico" width="18" height="18" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 5h16v11H9l-5 4V5Z" />
+            </svg>
+
+            Messenger
+        </a>
+
+        <a class="btn btn-contur"
+            href="https://www.google.com/maps/search/?api=1&query=Celami+Cakes+Strada+Mihai+Eminescu+14+Medias"
+            target="_blank" rel="noopener">
+
+            <svg class="ico" width="18" height="18" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z" />
+                <circle cx="12" cy="9.5" r="2.5" />
+            </svg>
+
+            Indicații
+        </a>
+
+    </div>
+
+    <script>
+
+        // MENIU HAMBURGER
+        const butonHamburger = document.querySelector(".hamburger");
+        const meniu = document.querySelector("#menu");
+        const overlayMeniu = document.querySelector(".menu-overlay");
+
+        function inchideMeniul() {
+            meniu.classList.remove("open");
+            overlayMeniu.classList.remove("open");
+            butonHamburger.classList.remove("active");
+
+            butonHamburger.setAttribute("aria-expanded", "false");
+            butonHamburger.setAttribute("aria-label", "Deschide meniul");
+
+            document.body.classList.remove("menu-open");
+        }
+
+        function comutaMeniul() {
+            const esteDeschis = meniu.classList.toggle("open");
+
+            overlayMeniu.classList.toggle("open", esteDeschis);
+            butonHamburger.classList.toggle("active", esteDeschis);
+
+            butonHamburger.setAttribute(
+                "aria-expanded",
+                String(esteDeschis)
+            );
+
+            butonHamburger.setAttribute(
+                "aria-label",
+                esteDeschis ? "Închide meniul" : "Deschide meniul"
+            );
+
+            document.body.classList.toggle("menu-open", esteDeschis);
+        }
+
+        butonHamburger.addEventListener("click", comutaMeniul);
+        overlayMeniu.addEventListener("click", inchideMeniul);
+
+        meniu.querySelectorAll("a").forEach(link => {
+            link.addEventListener("click", inchideMeniul);
+        });
+
+        window.addEventListener("resize", () => {
+            if (window.innerWidth > 768) {
+                inchideMeniul();
+            }
+        });
+
+        document.addEventListener("keydown", event => {
+            if (event.key === "Escape") {
+                inchideMeniul();
+            }
+        });
+
+    </script>
+
+</body>
+</html>
