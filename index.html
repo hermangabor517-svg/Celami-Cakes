@@ -691,7 +691,7 @@
             }
         }
 
-       
+
 
         /* TELEFON: hamburger + panou glisant din stânga */
         @media (max-width: 768px) {
@@ -1364,6 +1364,164 @@
             background: #EBA3C6;
             box-shadow: 0 0 0 3px rgba(235, 163, 198, .25)
         }
+
+        :root {
+            --bg: #F8DDE9;
+            --perete: #EBA3C6;
+            --ink: #3A0E25;
+            --ink-soft: rgba(58, 14, 37, .78);
+            --ink-mic: rgba(58, 14, 37, .7);
+            --smarald: #0F5A47;
+            --smarald-deep: #0A4033;
+            --auriu: #C9A46A;
+            --prun: #3A0E25;
+            --card: #FFF4F8;
+            --linie: 1px solid rgba(58, 14, 37, .14);
+            --eroare: #A3123A;
+            --r: 22px;
+            --r-sm: 12px;
+            --lat: 1240px;
+            --serif: 'Source Serif 4', Georgia, serif;
+            --sans: 'Jost', system-ui, sans-serif;
+            --sp-1: .25rem;
+            --sp-2: .5rem;
+            --sp-3: .75rem;
+            --sp-4: 1rem;
+            --sp-6: 1.5rem;
+            --sp-8: 2rem;
+            --sp-12: 3rem;
+            --sp-16: 4rem;
+            --sectiune: clamp(3.5rem, 2rem + 6vw, 7rem);
+            --h2: clamp(2.3rem, 1.5rem + 3.4vw, 4.2rem);
+            --h3: clamp(1.3rem, 1.1rem + .9vw, 1.7rem);
+            --umbra: 0 10px 30px -14px rgba(58, 14, 37, .45);
+            --tr: 180ms cubic-bezier(.2, .7, .3, 1);
+        }
+
+        .fructe {
+            background: var(--prun);
+            color: var(--bg);
+            padding: clamp(4.5rem, 2rem + 6vw, 3rem) 10px;
+            position: relative;
+            overflow: hidden;
+
+
+        }
+
+        .fructe .eyebrow {
+            font: 600 .875rem/1.3 var(--sans);
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: var(--perete);
+            margin: 0 0 1.2rem
+        }
+
+        .cuvinte {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .cuvant {
+            position: relative;
+            display: flex;
+            align-items: center;
+            border-top: 1px solid rgba(248, 221, 233, .18);
+            padding: .3rem 0
+        }
+
+        .cuvant:last-child {
+            border-bottom: 1px solid rgba(248, 221, 233, .18)
+        }
+
+        .cuvant h3 {
+            margin: 0;
+            font: 900 clamp(3.2rem, 1.4rem + 8vw, 10rem)/1.08 var(--serif);
+            font-variation-settings: 'opsz' 60;
+            letter-spacing: -.03em;
+            color: var(--perete);
+            position: relative;
+            z-index: 1
+        }
+
+        .fruct {
+            position: relative;
+            z-index: 2;
+            flex: none;
+            width: clamp(78px, 6vw + 50px, 210px);
+            margin-left: -.12em;
+            will-change: transform
+        }
+
+        .fruct img {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 14px 18px rgba(0, 0, 0, .5))
+        }
+
+        .cuvant:nth-child(1) .fruct {
+            rotate: -10deg
+        }
+
+        .cuvant:nth-child(2) .fruct {
+            rotate: 8deg;
+            width: clamp(70px, 5vw + 46px, 180px)
+        }
+
+        .cuvant:nth-child(3) .fruct {
+            rotate: -6deg;
+            width: clamp(70px, 5vw + 46px, 180px)
+        }
+
+        .fruct .pret {
+            position: absolute;
+            z-index: 3;
+            right: -.4rem;
+            bottom: -.2rem;
+            background: var(--bg);
+            color: var(--prun);
+            border-radius: 999px;
+            padding: .25rem .6rem;
+            font-weight: 600;
+            font-size: .9rem;
+            white-space: nowrap;
+            box-shadow: 0 6px 16px -6px rgba(0, 0, 0, .5)
+        }
+
+        .fruct .pret.lipsa {
+            background: var(--prun);
+            border: 1.5px solid rgba(248, 221, 233, .7);
+            color: var(--bg);
+            font-style: italic;
+            font-weight: 500
+        }
+
+        .fructe-text {
+            max-width: 40ch;
+            margin: 1.8rem 0 1.6rem;
+            font-size: 1.125rem;
+            color: rgba(248, 221, 233, .9)
+        }
+
+        /* Rotația stă pe imagine, nu pe containerul care se mișcă la scroll */
+        [data-fructe] .cuvant:nth-child(1) .fruct img {
+            rotate: -10deg;
+        }
+
+        [data-fructe] .cuvant:nth-child(2) .fruct img {
+            rotate: 8deg;
+        }
+
+        [data-fructe] .cuvant:nth-child(3) .fruct img {
+            rotate: -6deg;
+        }
+
+        [data-fructe] .fruct {
+            --dx: 0px;
+            rotate: 0deg;
+            translate: var(--dx) 0;
+            will-change: translate;
+        }
     </style>
 </head>
 
@@ -1414,6 +1572,44 @@
                 <button class="dot active" type="button" aria-label="Imaginea 1"></button>
                 <button class="dot" type="button" aria-label="Imaginea 2"></button>
                 <button class="dot" type="button" aria-label="Imaginea 3"></button>
+            </div>
+        </div>
+    </section>
+    <section class="fructe" data-fructe>
+        <div class="container">
+            <div>
+                <h2 class="eyebrow">Din vitrină</h2>
+                <ul class="cuvinte">
+                    <li class="cuvant">
+                        <h3>Mango.</h3>
+                        <span class="fruct">
+                            <img src="mango1.webp" alt="Desert în formă de mango, verde spre roșu" width="700"
+                                height="471" loading="lazy" decoding="async">
+                            <span class="pret">35 lei</span>
+                        </span>
+                    </li>
+                    <li class="cuvant">
+                        <h3>Zmeură.</h3>
+                        <span class="fruct">
+                            <img src="zmeura1.webp" alt="Desert în formă de zmeură, pe platou auriu" width="512"
+                                height="555" loading="lazy" decoding="async">
+                            <span class="pret">25 lei</span>
+                        </span>
+                    </li>
+                    <li class="cuvant">
+                        <h3>Căpșună.</h3>
+                        <span class="fruct">
+                            <img src="capsuna1.webp" alt="Desert în formă de căpșună cu frunze verzi" width="516"
+                                height="623" loading="lazy" decoding="async">
+                            <span class="pret">30 lei</span>
+                        </span>
+                    </li>
+                </ul>
+            </div>
+            <div>
+                <p class="fructe-text">Deserturile noastre-fruct: frumoase ca niște fructe adevărate, delicate ca un
+                    desert de poveste. Le găsiți în vitrină la Blaj și la Mediaș, cât țin.</p>
+                <a class="btn btn-deschis" href="vitrina.html">Vezi toată vitrina</a>
             </div>
         </div>
     </section>
@@ -1675,6 +1871,48 @@
             actualizeazaProgram();
             setInterval(actualizeazaProgram, 60 * 1000);
         });
+
+        (() => {
+            const section = document.querySelector("[data-fructe]");
+            if (!section) return;
+
+            const fructe = [...section.querySelectorAll(".cuvant .fruct")];
+            if (!fructe.length) return;
+
+            let rafId = null;
+
+            const update = () => {
+                rafId = null;
+                const vh = window.innerHeight || 1;
+                const maxMove = Math.min(260, Math.max(90, section.clientWidth * 0.28));
+
+                fructe.forEach((el, index) => {
+                    const row = el.closest(".cuvant") || el;
+                    const rect = row.getBoundingClientRect();
+
+                    // 0 când intră de jos, 1 când iese sus
+                    const raw = (vh - rect.top) / (vh + rect.height);
+                    const progress = Math.max(0, Math.min(1, raw));
+
+                    const speed = 0.75 + index * 0.22; // ușor decalaj între Mango / Zmeură / Căpșună
+                    const dx = progress * maxMove * speed;
+
+                    el.style.setProperty("--dx", `${dx.toFixed(1)}px`);
+                });
+            };
+
+            const onScrollOrResize = () => {
+                if (!rafId) {
+                    rafId = requestAnimationFrame(update);
+                }
+            };
+
+            window.addEventListener("scroll", onScrollOrResize, { passive: true });
+            window.addEventListener("resize", onScrollOrResize, { passive: true });
+            update();
+        })();
+
+
     </script>
 
 
