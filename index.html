@@ -37,18 +37,47 @@
 
         /* HEADER */
         header {
-            background: #fff;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            width: 100%;
+            box-sizing: border-box;
+            background: #ffffff6a;
+            backdrop-filter: blur(8px);
             padding: 14px 7%;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            /* Păstrează elementele de pe margini (stânga/dreapta) */
             gap: 20px;
-            position: sticky;
-            /* `sticky` servește și ca punct de referință pentru elementele absolute din interior */
-            top: 0;
             z-index: 1002;
             box-shadow: 0 2px 12px #49271f0d;
+        }
+
+        .program {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            width: 100%;
+            box-sizing: border-box;
+            z-index: 1003;
+        }
+
+        header {
+            position: fixed;
+            top: 33px;
+            /* ajustează la înălțimea reală a barei .program */
+            left: 0;
+            right: 0;
+            width: 100%;
+            box-sizing: border-box;
+            z-index: 1002;
+        }
+
+        body {
+            padding-top: 110px;
+            /* înălțimea .program + header */
         }
 
         a {
@@ -478,7 +507,7 @@
         .IMG-VEZI img {
             position: absolute;
             top: 0;
-            left: 0;
+            left: 20px;
             width: 260px;
             /* Lățimea imaginii */
             height: 100%;
@@ -516,7 +545,7 @@
 
         .vezi-mai-multe {
             position: absolute;
-            right: 40px;
+            right: 0px;
             top: 50%;
             transform: translateY(-50%);
             z-index: 3;
@@ -528,7 +557,7 @@
             background-color: #0b0b0c;
             color: #ffffff;
             font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-            font-size: 0.9rem;
+            font-size: 1.2rem;
             font-weight: 600;
             line-height: 1.2;
             text-align: center;
@@ -661,6 +690,8 @@
                 padding-right: 5%;
             }
         }
+
+       
 
         /* TELEFON: hamburger + panou glisant din stânga */
         @media (max-width: 768px) {
@@ -955,15 +986,7 @@
 
         /* ADAPTARE PC & TABLETĂ (>= 769px) */
         @media (min-width: 769px) {
-            header {
-                padding: 16px 6%;
-                min-height: 76px;
-                gap: 24px;
-                background: rgba(255, 255, 255, 0.96);
-                backdrop-filter: blur(8px);
-                -webkit-backdrop-filter: blur(8px);
-                border-bottom: 1px solid rgba(73, 39, 31, 0.08);
-            }
+
 
 
             header .logo {
@@ -985,8 +1008,8 @@
             }
 
             header nav a {
-                font-size: 14.5px;
-                font-weight: 500;
+                font-size: 16.5px;
+                font-weight: 700;
                 padding: 6px 2px;
                 position: relative;
                 white-space: nowrap;
@@ -1006,6 +1029,10 @@
 
             header nav a:hover {
                 color: #a95f50;
+                background-color: #ffbbbb;
+                padding: 5px;
+                border-radius: 50px;
+                transition: all 0.3s ease-in-out;
             }
 
             header nav a:hover::after {
@@ -1289,6 +1316,8 @@
             .despre img {
                 height: 280px;
             }
+
+
         }
 
         @media (max-width: 360px) {
@@ -1300,10 +1329,53 @@
                 font-size: 27px;
             }
         }
+
+        .program {
+            background: #3A0E25;
+            color: #F8DDE9;
+            font-size: 14px;
+            letter-spacing: .01em
+        }
+
+        .program .container {
+            display: flex;
+            gap: .6rem;
+            align-items: center;
+            justify-content: center;
+            min-height: 36px;
+            text-align: center;
+            padding: .3rem 0
+        }
+
+        .program b {
+            font-weight: 600
+        }
+
+        .punct-verde {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #5BD3A8;
+            box-shadow: 0 0 0 3px rgba(91, 211, 168, .25);
+            flex: none
+        }
+
+        .program.e-inchis .punct-verde {
+            background: #EBA3C6;
+            box-shadow: 0 0 0 3px rgba(235, 163, 198, .25)
+        }
     </style>
 </head>
 
 <body>
+    <div class="program" data-program>
+        <div class="container">
+            <span class="punct-verde" aria-hidden="true"></span>
+            <span data-program-text>
+                <b>Blaj · Mediaș</b> — L–V 9:00–19:00 | S 9:00–15:00
+            </span>
+        </div>
+    </div>
     <header>
         <div class="logo"> <a href="#acasa">Celami Cakes</a></div>
 
@@ -1318,6 +1390,7 @@
         <button class="hamburger" type="button" aria-label="Deschide meniul" aria-controls="menu" aria-expanded="false">
             <span aria-hidden="true"></span>
         </button>
+
     </header>
 
     <div class="menu-overlay" aria-hidden="true"></div>
@@ -1372,7 +1445,7 @@
                 <img src="imag1.png" alt="Torturi festive">
                 <div class="box-text">
                     <h3>Torturi</h3>
-                    <a href="torturi-personalizate.html" class="vezi">Descoperă →</a>
+                    <a href="torturi.html" class="vezi">Descoperă →</a>
                 </div>
             </article>
 
@@ -1410,16 +1483,12 @@
     <section class="contact" id="contact">
 
         <h2 class="titlu-sectiune">LOCAȚIILE NOASTRE!</h2>
-        <h3>Cofetăria din Mediaș</h3>
+        <h3>Vezii cofetăriile noastre.</h3>
         <div class="IMG-VEZI">
             <img src="medias-sala.webp" alt="medias-img">
-            <button > <a href="cofetaria-medias.html" class="vezi-mai-multe">Vezi mai <br> multe</a></button>
+            <button> <a href="categorie-locatii.html" class="vezi-mai-multe">Vezi</a></button>
         </div>
-        <h3>Cofetăria din Mediaș</h3>
-        <div class="IMG-VEZI">
-            <img src="medias-sala.webp" alt="medias-img">
-            <button class="vezi-mai-multe">Vezi mai <br> multe</button>
-        </div>
+
     </section>
 
 
@@ -1569,7 +1638,45 @@
             }
         });
 
+
     </script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const programEl = document.querySelector(".program");
+            if (!programEl) {
+                console.warn("Nu am găsit .program");
+                return;
+            }
+
+            const container = programEl.querySelector(".container") || programEl;
+            let statusEl = programEl.querySelector("[data-status-program]");
+            if (!statusEl) {
+                statusEl = document.createElement("span");
+                statusEl.className = "status-program";
+                statusEl.setAttribute("data-status-program", "");
+                container.appendChild(statusEl);
+            }
+
+            function esteDeschisAcum(data = new Date()) {
+                const zi = data.getDay(); // 0 = Duminică, 6 = Sâmbătă
+                const minute = data.getHours() * 60 + data.getMinutes();
+
+                if (zi >= 1 && zi <= 5) return minute >= 9 * 60 && minute < 19 * 60;
+                if (zi === 6) return minute >= 9 * 60 && minute < 15 * 60;
+                return false;
+            }
+
+            function actualizeazaProgram() {
+                const deschis = esteDeschisAcum();
+                programEl.classList.toggle("e-inchis", !deschis);
+                statusEl.textContent = deschis ? "Deschis" : "Închis";
+            }
+
+            actualizeazaProgram();
+            setInterval(actualizeazaProgram, 60 * 1000);
+        });
+    </script>
+
 
 
 
