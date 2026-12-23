@@ -206,9 +206,10 @@
         }
 
         /* 2. Aplicăm animația pe textul sau elementul dorit */
-        .img1 {
+        .img1.activ {
             animation: slideInLeft2 0.9s ease-out forwards;
         }
+
 
         .slider-img {
             position: absolute;
@@ -240,6 +241,11 @@
             color: #fff;
             z-index: 2;
         }
+
+        .hero-content.activ {
+            animation: slideInLeft4 1s ease-in-out forwards;
+        }
+
 
         .hero-content h1 {
             font-family: "Playfair Display", serif;
@@ -366,7 +372,7 @@
         }
 
         /* 2. Aplicăm animația pe textul sau elementul dorit */
-        .hero-content {
+        .hero-content.activ {
             animation: slideInLeft1 1.5s ease-out forwards;
         }
 
@@ -390,6 +396,49 @@
             border: solid 1px #49271f2a;
             border-radius: 30px;
         }
+
+        /* Boxurile impare (1, 3) vin din STÂNGA */
+        .boxuri:nth-child(odd).activ {
+            animation: slideInLeft3 1s ease-in-out forwards;
+        }
+
+        /* Boxurile pare (2, 4) vin din DREAPTA */
+        .boxuri:nth-child(even).activ {
+            animation: slideInRight4 1.5s ease-in-out forwards;
+        }
+
+        @keyframes slideInLeft4 {
+            0% {
+                transform: translatex(-200px);
+                /* Începe decalat cu 100px spre stânga */
+                opacity: 0;
+                /* Este invizibil la început */
+            }
+
+            100% {
+                transform: translateX(2);
+                /* Ajunge la poziția lui normală */
+                opacity: 1;
+                /* Devine complet vizibil */
+            }
+        }
+
+        @keyframes slideInRight4 {
+            0% {
+                transform: translatex(200px);
+                /* Începe decalat cu 100px spre stânga */
+                opacity: 0;
+                /* Este invizibil la început */
+            }
+
+            100% {
+                transform: translateX(2);
+                /* Ajunge la poziția lui normală */
+                opacity: 1;
+                /* Devine complet vizibil */
+            }
+        }
+
 
         .boxuri img {
             width: 100%;
@@ -502,13 +551,35 @@
             /* Ajustează la lățimea totală dorită */
             height: 260px;
             /* Ajustează la înălțimea imaginii */
+
+
+        }
+
+        .IMG-VEZI.activ {
+            animation: slideInLeft3 1s ease-in-out forwards;
+        }
+
+        @keyframes slideInLeft3 {
+            0% {
+                transform: translatex(-200px);
+                /* Începe decalat cu 100px spre stânga */
+                opacity: 0;
+                /* Este invizibil la început */
+            }
+
+            100% {
+                transform: translateX(2);
+                /* Ajunge la poziția lui normală */
+                opacity: 1;
+                /* Devine complet vizibil */
+            }
         }
 
         .IMG-VEZI img {
             position: absolute;
             top: 0;
-            left: 20px;
-            width: 260px;
+            left: -10px;
+            width: 90%;
             /* Lățimea imaginii */
             height: 100%;
             object-fit: cover;
@@ -516,6 +587,7 @@
             z-index: 1;
             /* Imaginea intră SUB buton */
             transition: transform 1.55s cubic-bezier(0.22, 1, 0.36, 1);
+
         }
 
         /* Rază albă mai largă, DOAR pe partea dreaptă a imaginii */
@@ -524,7 +596,7 @@
             position: absolute;
             top: 0;
             left: 0;
-            width: 280px;
+            width: 100%;
             /* Același width ca img */
             height: 100%;
             border-radius: 16px;
@@ -569,6 +641,7 @@
                 border-color 0.35s ease;
         }
 
+
         .vezi-mai-multe:hover {
             background-color: #ffffff;
             color: #0b0b0c;
@@ -610,12 +683,7 @@
         }
 
 
-        .contact h3 {
-            margin: 20px;
-            text-align: center;
-            font-size: 22px;
-            background-color: #ffc2c281;
-        }
+
 
 
         /* Sub 780px (mobil) */
@@ -952,14 +1020,7 @@
                 margin-bottom: 12px;
             }
 
-            .contact h3 {
-                order: 1;
-                flex: 0 0 calc(50% - 24px);
-                max-width: 490px;
-                text-align: center;
-                margin: 0 0 10px;
-                font-size: 26px;
-            }
+
 
             .contact .IMG-VEZI {
                 order: 2;
@@ -1351,19 +1412,36 @@
             font-weight: 600
         }
 
-        .punct-verde {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: #5BD3A8;
-            box-shadow: 0 0 0 3px rgba(91, 211, 168, .25);
-            flex: none
+        .program .punct-verde {
+            display: none !important;
         }
 
-        .program.e-inchis .punct-verde {
-            background: #EBA3C6;
-            box-shadow: 0 0 0 3px rgba(235, 163, 198, .25)
+        .program .bulina-loc {
+            display: inline-block;
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            margin-right: 9px;
+            vertical-align: middle;
+            background: #22c55e;
+            /* verde = deschis */
+            box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.5);
+            transition: transform 0.25s ease;
+            animation: pulse-zoom 1.5s infinite ease-in-out;
         }
+
+        .program .bulina-loc.inchis {
+            background: #ef4444;
+            /* roșu = închis */
+            box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.25);
+        }
+
+        .program .rand-loc {
+            display: inline-block;
+        }
+
+
+
 
         :root {
             --bg: #F8DDE9;
@@ -1498,9 +1576,25 @@
 
         .fructe-text {
             max-width: 40ch;
+            font-family: "Playfair Display", serif, bold;
             margin: 1.8rem 0 1.6rem;
             font-size: 1.125rem;
             color: rgba(248, 221, 233, .9)
+        }
+
+        .btn-btn-deschis {
+            background-color: #f6629d;
+            padding: 10px;
+            border-radius: 50px;
+            border: 0.5px solid #ffffff;
+
+        }
+
+        .btn-btn-deschis:hover {
+            background-color: #fff;
+            border: 1px solid #ec7474;
+            transition: all 0.2s ease-in-out;
+
         }
 
         /* Rotația stă pe imagine, nu pe containerul care se mișcă la scroll */
@@ -1522,6 +1616,231 @@
             translate: var(--dx) 0;
             will-change: translate;
         }
+
+        .subsol {
+            position: relative;
+            background:
+                radial-gradient(900px 260px at 15% 0%, rgba(248, 221, 233, 0.14), transparent 65%),
+                var(--prun);
+            color: var(--bg);
+            padding: var(--sp-16) 10px var(--sp-8);
+            border-top: 1px solid rgba(248, 221, 233, 0.16);
+        }
+
+        .subsol .sigla {
+            width: auto;
+            font-size: clamp(1.45rem, 2vw, 1.8rem);
+            letter-spacing: 0.02em;
+        }
+
+        .subsol .sigla a {
+            text-decoration: none;
+            color: var(--bg);
+        }
+
+        .subsol-descriere {
+            margin: 0.9rem 0 0.45rem;
+            color: rgba(248, 221, 233, 0.92);
+            line-height: 1.55;
+            max-width: 28ch;
+        }
+
+        .subsol-motto {
+            margin: 0;
+            font-style: italic;
+            color: var(--perete);
+            opacity: 0.92;
+        }
+
+        .subsol-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--sp-8);
+            margin-bottom: var(--sp-8);
+            align-items: start;
+        }
+
+        @media (min-width: 720px) {
+            .subsol-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (min-width: 1060px) {
+            .subsol-grid {
+                grid-template-columns: minmax(210px, 1.25fr) repeat(2, minmax(0, 1.1fr)) minmax(190px, 1fr);
+                gap: clamp(1.5rem, 3vw, 3rem);
+            }
+        }
+
+        .subsol h2 {
+            position: relative;
+            font: 600 0.8125rem/1.3 var(--sans);
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--perete);
+            margin: 0 0 1.1rem;
+            padding-bottom: 0.55rem;
+        }
+
+        .subsol h2::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 28px;
+            height: 2px;
+            border-radius: 999px;
+            background: rgba(248, 221, 233, 0.45);
+        }
+
+        .subsol-adresa {
+            margin: 0 0 0.85rem;
+            color: rgba(248, 221, 233, 0.94);
+            line-height: 1.5;
+        }
+
+        .subsol-orar {
+            list-style: none;
+            margin: 0 0 0.9rem;
+            padding: 0;
+            display: grid;
+            gap: 0.35rem;
+            font-size: 0.92rem;
+        }
+
+        .subsol-orar li {
+            display: flex;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding-bottom: 0.35rem;
+            border-bottom: 1px dashed rgba(248, 221, 233, 0.14);
+            color: rgba(248, 221, 233, 0.82);
+        }
+
+        .subsol-orar strong {
+            font-weight: 600;
+            color: var(--bg);
+            white-space: nowrap;
+        }
+
+        .subsol-maps {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            color: var(--bg);
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px solid rgba(248, 221, 233, 0.45);
+            padding-bottom: 2px;
+            transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .subsol-maps:hover {
+            color: var(--perete);
+            border-color: var(--perete);
+        }
+
+        .subsol-maps span {
+            transition: transform 0.2s ease;
+        }
+
+        .subsol-maps:hover span {
+            transform: translate(2px, -2px);
+        }
+
+        .subsol-contact {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: grid;
+            gap: 0.35rem;
+        }
+
+        .subsol-contact a {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+            min-height: 40px;
+            color: var(--bg);
+            text-decoration: none;
+            transition: color 0.2s ease, transform 0.2s ease;
+        }
+
+        .subsol-contact a:hover {
+            color: var(--perete);
+            transform: translateX(3px);
+        }
+
+        .subsol .ico-wrap {
+            display: inline-grid;
+            place-items: center;
+            width: 32px;
+            height: 32px;
+            border-radius: 999px;
+            background: rgba(248, 221, 233, 0.12);
+            border: 1px solid rgba(248, 221, 233, 0.2);
+            flex-shrink: 0;
+            transition: background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .subsol-contact a:hover .ico-wrap {
+            background: rgba(248, 221, 233, 0.22);
+            border-color: rgba(248, 221, 233, 0.45);
+        }
+
+        .subsol-link-simplu a {
+            padding-left: calc(32px + 0.65rem);
+            text-decoration: underline;
+            text-decoration-color: rgba(248, 221, 233, 0.4);
+            text-underline-offset: 3px;
+        }
+
+        .subsol-jos {
+            border-top: 1px solid rgba(248, 221, 233, 0.2);
+            padding-top: var(--sp-6);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.95rem;
+            color: rgba(248, 221, 233, 0.82);
+        }
+
+        .subsol .pastila-demo {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.35rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            background: rgba(248, 221, 233, 0.12);
+            border: 1px solid rgba(248, 221, 233, 0.24);
+            color: var(--bg);
+        }
+
+        .program {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1050;
+            transition: transform 0.25s ease, opacity 0.25s ease;
+            will-change: transform;
+        }
+
+        .program.program--ascuns {
+            transform: translateY(-100%);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+       
+
+        /* Când .program dispare, header-ul urcă la 0 */
+        body.program-ascuns header {
+            top: 0;
+        }
     </style>
 </head>
 
@@ -1530,7 +1849,8 @@
         <div class="container">
             <span class="punct-verde" aria-hidden="true"></span>
             <span data-program-text>
-                <b>Blaj · Mediaș</b> — L–V 9:00–19:00 | S 9:00–15:00
+                <b> Mediaș</b> : L–V 9:30–18:00 | S: 9:30–15:00 | D: Închis
+                <br> <b>Blaj</b> : L-V 9:00-18:00 | S: 9:00-15:00 | D: 9:00-13:00
             </span>
         </div>
     </div>
@@ -1609,7 +1929,7 @@
             <div>
                 <p class="fructe-text">Deserturile noastre-fruct: frumoase ca niște fructe adevărate, delicate ca un
                     desert de poveste. Le găsiți în vitrină la Blaj și la Mediaș, cât țin.</p>
-                <a class="btn btn-deschis" href="vitrina.html">Vezi toată vitrina</a>
+                <a class="btn-btn-deschis" href="vitrina.html">Vezi toată vitrina</a>
             </div>
         </div>
     </section>
@@ -1644,15 +1964,6 @@
                     <a href="torturi.html" class="vezi">Descoperă →</a>
                 </div>
             </article>
-
-            <article class="boxuri" id="prajituri">
-                <img src="img9.png" alt="Prăjituri fine">
-                <div class="box-text">
-                    <h3>Prăjituri</h3>
-                    <a href="prajituri.html" class="vezi">Descoperă →</a>
-                </div>
-            </article>
-
             <article class="boxuri" id="candybar">
                 <img src="br1.png" alt="Cupcakes decorate">
                 <div class="box-text">
@@ -1668,6 +1979,14 @@
                     <a href="prajituri.html" class="vezi">Descoperă →</a>
                 </div>
             </article>
+            <article class="boxuri" id="prajituri">
+                <img src="img9.png" alt="Prăjituri fine">
+                <div class="box-text">
+                    <h3>Patiserie</h3>
+                    <a href="prajituri.html" class="vezi">Descoperă →</a>
+                </div>
+            </article>
+
 
 
 
@@ -1679,7 +1998,9 @@
     <section class="contact" id="contact">
 
         <h2 class="titlu-sectiune">LOCAȚIILE NOASTRE!</h2>
-        <h3>Vezii cofetăriile noastre.</h3>
+        <p class="descriere">Locatiile noaste se împart in 2 locatii: Mediaș si Blaj.
+            Daca ai trecere prin zona nu ezita sa te opresti la noi
+        </p>
         <div class="IMG-VEZI">
             <img src="medias-sala.webp" alt="medias-img">
             <button> <a href="categorie-locatii.html" class="vezi-mai-multe">Vezi</a></button>
@@ -1688,35 +2009,95 @@
     </section>
 
 
-    <footer>
-        <div class="prog">
-            <h2>PROGRAM</h2>
-            <div class="bprog">
-                <h2>Mediaș</h2>
-                <p>Str. Mihai Eminescu nr. 14, Mediaș, brsub Cupolă, lângă piață,
-                </p>
-                <p>Luni-Vineri: <i>08:00-18:00</i></p>
-                <p>Sâmbătă-Duminică: <i> închis </i></p>
-            </div>
-        </div>
-        <div class="contact-box">
-            <h2>CONTACT</h2>
-            <p>📞 TELEFON: (+40)1234123321</p>
-            <p>📍 LOCATIE 1: Strada Mihai Eminescu, nr.14, Medias (sub cupola, langa piață)</p>
-            <p>📧 ADRESA EMAIL: 12234@gmail.com</p>
 
-        </div>
+    <footer class="subsol">
+        <div class="container">
+            <div class="subsol-grid">
+                <div class="subsol-brand">
+                    <div class="sigla"><a href="#acasa">Celami Cakes</a></div>
+                    <p class="subsol-descriere">Cofetărie artizanală: torturi, prăjituri și candy bar.</p>
+                    <p class="subsol-motto">Gustul momentelor frumoase.</p>
+                </div>
 
-        <div class="t-operator">
-            <h2>DATE OPERATOR</h2>
-            <div class="dt-operator">
-                <p>Denumire firmă: ce</p>
-                <p>CUI:</p>
-                <p>Nr. Reg. Com.:</p>
+                <div class="subsol-col">
+                    <h2>Blaj</h2>
+                    <p class="subsol-adresa">Str. Astra nr. 24, Blaj</p>
+                    <ul class="subsol-orar">
+                        <li><span>Luni – Vineri</span><strong>09:00 – 18:00</strong></li>
+                        <li><span>Sâmbătă</span><strong>09:00 – 15:00</strong></li>
+                        <li><span>Duminică</span><strong>09:00 – 13:00</strong></li>
+                    </ul>
+                    <a class="subsol-maps"
+                        href="https://www.google.com/maps/search/?api=1&query=Celami+Cakes+Strada+Astra+24+Blaj"
+                        target="_blank" rel="noopener">
+                        Indicații în Google Maps <span aria-hidden="true">↗</span>
+                    </a>
+                </div>
+
+                <div class="subsol-col">
+                    <h2>Mediaș</h2>
+                    <p class="subsol-adresa">Str. Mihai Eminescu nr. 14, Mediaș, sub Cupolă, lângă Piață</p>
+                    <ul class="subsol-orar">
+                        <li><span>Luni – Vineri</span><strong>09:30 – 18:00</strong></li>
+                        <li><span>Sâmbătă</span><strong>09:30 – 15:00</strong></li>
+                        <li><span>Duminică</span><strong>Închis</strong></li>
+                    </ul>
+                    <a class="subsol-maps"
+                        href="https://www.google.com/maps/search/?api=1&query=Celami+Cakes+Strada+Mihai+Eminescu+14+Medias"
+                        target="_blank" rel="noopener">
+                        Indicații în Google Maps <span aria-hidden="true">↗</span>
+                    </a>
+                </div>
+
+                <div class="subsol-col">
+                    <h2>Comenzi</h2>
+                    <ul class="subsol-contact">
+                        <li>
+                            <a href="tel:+40746050298">
+                                <span class="ico-wrap" aria-hidden="true">
+                                    <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <path
+                                            d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" />
+                                    </svg>
+                                </span>
+                                <span>0746 050 298</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://wa.me/40746050298" target="_blank" rel="noopener">
+                                <span class="ico-wrap" aria-hidden="true">
+                                    <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                        <path
+                                            d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm5.5 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6a11 11 0 0 1-4.2-3.7c-.3-.4-1-1.4-1-2.6 0-1.3.6-1.9.9-2.1.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2 0 .4 0 .5l-.4.5-.2.3c-.1.1-.2.3 0 .5.2.4.8 1.3 1.6 2 1.1.9 1.9 1.2 2.2 1.3.2.1.4.1.5-.1l.7-.8c.2-.2.3-.2.5-.1l1.8.9c.2.1.4.2.4.3.1.1.1.5-.1 1.1Z" />
+                                    </svg>
+                                </span>
+                                <span>WhatsApp</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.facebook.com/profile.php?id=100070693806057" target="_blank"
+                                rel="noopener">
+                                <span class="ico-wrap" aria-hidden="true">
+                                    <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                        <path
+                                            d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1Z" />
+                                    </svg>
+                                </span>
+                                <span>Facebook</span>
+                            </a>
+                        </li>
+                        <li class="subsol-link-simplu"><a href="torturi.html#fisa">Fișa de tort</a></li>
+                        <li class="subsol-link-simplu"><a href="candy-bar.html#fisa">Ofertă de candy bar</a></li>
+                    </ul>
+                </div>
             </div>
-        </div>
-        <div class="linkuri">
-            <a href="https://www.facebook.com/p/Celami-Cakes-100070693806057/">Vizitează site-ul</a>
+
+            <div class="subsol-jos">
+                <span>© <span data-an>2026</span> Celami Cakes · Blaj și Mediaș</span>
+                <span class="pastila-demo">Prezentare demo — VisionSite</span>
+            </div>
         </div>
     </footer>
 
@@ -1833,44 +2214,142 @@
                 inchideMeniul();
             }
         });
+        (() => {
+            const program = document.querySelector(".program[data-program], .program");
+            if (!program) return;
+
+            let ultimulY = window.scrollY;
+            let ticking = false;
+            const prag = 8;        // evită pâlpâitul la mișcări foarte mici
+            const inceputAscuns = 70; // nu ascunde chiar la primii pixeli
+
+            function actualizeazaInaltimeProgram() {
+                const h = program.classList.contains("program--ascuns") ? 0 : program.offsetHeight;
+                document.documentElement.style.setProperty("--program-h", h + "px");
+            }
+
+            function peScroll() {
+                const curentY = Math.max(0, window.scrollY);
+                const delta = curentY - ultimulY;
+
+                if (curentY <= inceputAscuns) {
+                    program.classList.remove("program--ascuns");
+                    document.body.classList.remove("program-ascuns");
+                } else if (Math.abs(delta) >= prag) {
+                    if (delta > 0) {
+                        // Scroll în jos -> dispare în sus
+                        program.classList.add("program--ascuns");
+                        document.body.classList.add("program-ascuns");
+                    } else {
+                        // Scroll în sus -> apare înapoi
+                        program.classList.remove("program--ascuns");
+                        document.body.classList.remove("program-ascuns");
+                    }
+                }
+
+                actualizeazaInaltimeProgram();
+                ultimulY = curentY;
+                ticking = false;
+            }
+
+            window.addEventListener("scroll", () => {
+                if (!ticking) {
+                    window.requestAnimationFrame(peScroll);
+                    ticking = true;
+                }
+            }, { passive: true });
+
+            window.addEventListener("resize", actualizeazaInaltimeProgram);
+            actualizeazaInaltimeProgram();
+        })();
+
 
 
     </script>
     <script>
-        document.addEventListener("DOMContentLoaded", function () {
-            const programEl = document.querySelector(".program");
-            if (!programEl) {
-                console.warn("Nu am găsit .program");
-                return;
-            }
+        const elemente = document.querySelectorAll('.IMG-VEZI, .boxuri,.img1,.hero-content,.vezi-mai-multe');
 
-            const container = programEl.querySelector(".container") || programEl;
-            let statusEl = programEl.querySelector("[data-status-program]");
-            if (!statusEl) {
-                statusEl = document.createElement("span");
-                statusEl.className = "status-program";
-                statusEl.setAttribute("data-status-program", "");
-                container.appendChild(statusEl);
-            }
-
-            function esteDeschisAcum(data = new Date()) {
-                const zi = data.getDay(); // 0 = Duminică, 6 = Sâmbătă
-                const minute = data.getHours() * 60 + data.getMinutes();
-
-                if (zi >= 1 && zi <= 5) return minute >= 9 * 60 && minute < 19 * 60;
-                if (zi === 6) return minute >= 9 * 60 && minute < 15 * 60;
-                return false;
-            }
-
-            function actualizeazaProgram() {
-                const deschis = esteDeschisAcum();
-                programEl.classList.toggle("e-inchis", !deschis);
-                statusEl.textContent = deschis ? "Deschis" : "Închis";
-            }
-
-            actualizeazaProgram();
-            setInterval(actualizeazaProgram, 60 * 1000);
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // Când ajungi în dreptul elementului, pornește animația
+                    entry.target.classList.add('activ');
+                } else {
+                    // Când ieși din dreptul lui, resetează elementul ca să fie pregătit pentru data viitoare
+                    entry.target.classList.remove('activ');
+                }
+            });
+        }, {
+            threshold: 0
         });
+
+        elemente.forEach(el => observer.observe(el));
+
+
+        document.addEventListener("DOMContentLoaded", function () {
+            const programEl = document.querySelector(".program[data-program]") || document.querySelector(".program");
+            if (!programEl) return;
+
+            const textEl = programEl.querySelector("[data-program-text]");
+            if (!textEl) return;
+
+            // 0 = Duminică, 1 = Luni ... 6 = Sâmbătă
+            // Intervalele sunt în minute de la miezul nopții: [start, end]
+            const ORAR = {
+                medias: {
+                    1: [9 * 60 + 30, 18 * 60], // L: 09:30 - 18:00
+                    2: [9 * 60 + 30, 18 * 60], // Ma: 09:30 - 18:00
+                    3: [9 * 60 + 30, 18 * 60], // Mi: 09:30 - 18:00
+                    4: [9 * 60 + 30, 18 * 60], // J: 09:30 - 18:00
+                    5: [9 * 60 + 30, 18 * 60], // V: 09:30 - 18:00
+                    6: [9 * 60 + 30, 15 * 60], // S: 09:30 - 15:00
+                    0: null                    // D: Închis
+                },
+                blaj: {
+                    1: [9 * 60, 18 * 60],      // L: 09:00 - 18:00
+                    2: [9 * 60, 18 * 60],      // Ma: 09:00 - 18:00
+                    3: [9 * 60, 18 * 60],      // Mi: 09:00 - 18:00
+                    4: [9 * 60, 18 * 60],      // J: 09:00 - 18:00
+                    5: [9 * 60, 18 * 60],      // V: 09:00 - 18:00
+                    6: [9 * 60, 15 * 60],      // S: 09:00 - 15:00
+                    0: [9 * 60, 13 * 60]       // D: 09:00 - 13:00
+                }
+            };
+
+            function esteDeschis(loc, acum) {
+                const interval = ORAR[loc][acum.getDay()];
+                if (!interval) return false;
+                const min = acum.getHours() * 60 + acum.getMinutes();
+                return min >= interval[0] && min < interval[1];
+            }
+
+            textEl.innerHTML =
+                '<span class="rand-loc"><span class="bulina-loc" data-bulina="medias"></span><b>Mediaș</b> : L-V 9:30-18:00 | S: 9:30-15:00 | D: Închis</span>' +
+                "<br>" +
+                '<span class="rand-loc"><span class="bulina-loc" data-bulina="blaj"></span><b>Blaj</b> : L-V 9:00-18:00 | S: 9:00-15:00 | D: 9:00-13:00</span>';
+
+            const dotMedias = textEl.querySelector('[data-bulina="medias"]');
+            const dotBlaj = textEl.querySelector('[data-bulina="blaj"]');
+
+            function actualizeaza() {
+                const acum = new Date();
+                const openMedias = esteDeschis("medias", acum);
+                const openBlaj = esteDeschis("blaj", acum);
+
+                dotMedias.classList.toggle("inchis", !openMedias);
+                dotMedias.title = openMedias ? "Mediaș: Deschis" : "Mediaș: Închis";
+
+                dotBlaj.classList.toggle("inchis", !openBlaj);
+                dotBlaj.title = openBlaj ? "Blaj: Deschis" : "Blaj: Închis";
+
+                programEl.classList.toggle("e-inchis", !openMedias && !openBlaj);
+            }
+
+            actualizeaza();
+            setInterval(actualizeaza, 30000);
+        });
+
+
 
         (() => {
             const section = document.querySelector("[data-fructe]");
